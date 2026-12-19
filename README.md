@@ -7,9 +7,9 @@ architecture, from the device up to your `async` method, for senior .NET enginee
 **Published so far: R1.** The course ships in twelve releases; each release adds chapters, labs and
 worksheets to this repository.
 
-| Release | Chapters | Labs | Worksheets | Solutions published |
+| Release | Chapters | Labs | Worksheets | Solutions and answer keys published |
 |---|---|---|---|---|
-| R1 | Overview, Glossary, Ch00, Ch01a, Ch01b | Lab00 | W00, W01 | — |
+| R1 | Overview, Glossary, Ch00, Ch01a, Ch01b | Lab00 | W00, W01, W04, W08, W09 | — |
 
 ## 1. Fork this repo
 
