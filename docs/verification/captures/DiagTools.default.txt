@@ -1,0 +1,13 @@
+CapEff:	00000000800405fb
+Seccomp:	2
+Seccomp_filters:	1
+target pid=4
+counters csv lines: 103
+dotnet.thread_pool.queue.length ({work_item} / 1 sec)
+dotnet.thread_pool.thread.count ({thread} / 1 sec)
+dotnet.thread_pool.work_item.count ({work_item} / 1 sec)
+stack report threads: 8
+Complete
+dump bytes: 127668224
+STACK 1
+  0000fffbf5415098 0000ffff8b5c3fd8 (5) Program+<<Main>$>d__0

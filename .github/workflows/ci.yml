@@ -1,0 +1,18 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  environment:
+    # Native arm64: the course is arm64-only (no emulation).
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lab00 (environment acceptance)
+        run: docker compose run --rm -T lab00
+      - name: Offline build and tests (solutions and demos; starter tests are expected red and are skipped)
+        run: docker compose run --rm -T offline

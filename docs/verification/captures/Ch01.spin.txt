@@ -1,0 +1,58 @@
+
+# date: 2026-11-10T00:28:36Z
+# uname -r: 7.2.7-200.fc44.aarch64
+# uname -m: aarch64
+# dotnet: 10.0.403
+# musl: /lib/ld-musl-aarch64.so.1
+# seccomp: Seccomp: 2
+# image digest (Dockerfile FROM): sha256:0e48c2842016564ae999d6c8e76962662f7acfb36b33da1e8d44c16fdebdc6fc
+# dotnet/runtime tag cited: v10.0.14 (Dockerfile LABEL course.runtime_tag); Linux source cited: v6.12
+
+$ dotnet .artifacts/bin/BlockedThread/release/BlockedThread.dll --spin &  # then ps -T at t0+1.2s
+mode: spin (O_NONBLOCK busy-poll)
+pid: 21  reader tid: 29  thread name: spin-reader
+pipe: rd=32 wr=33 flags=O_CLOEXEC|O_NONBLOCK
+kernel: 7.2.7-200.fc44.aarch64
+
+=== t0  (reader in read(2), pipe empty) ===
+/proc/self/task/29/stat field 3 (state):      R
+/proc/self/task/29/wchan:                     0
+/proc/self/task/29/status  State:	R (running)
+/proc/self/task/29/status  voluntary_ctxt_switches:	13
+/proc/self/task/29/status  nonvoluntary_ctxt_switches:	8
+/proc/self/task/29/schedstat:                 297580330 140958 22   (sum_exec_runtime run_delay pcount; 297.580 ms on-CPU)
+
+
+--- ps -T -o tid,comm,stat,wchan,pcpu,time -p $pid (shell, while reader spins) ---
+    TID COMMAND         STAT WCHAN                %CPU     TIME
+     21 dotnet          Sl   futex_do_wait         0.0 00:00:00
+     23 .NET SynchManag Sl   poll_schedule_timeou  0.0 00:00:00
+     24 .NET EventPipe  Sl   poll_schedule_timeou  0.0 00:00:00
+     25 .NET DebugPipe  Sl   wait_for_partner      0.0 00:00:00
+     26 .NET Debugger   Sl   futex_do_wait         0.0 00:00:00
+     27 .NET Finalizer  Sl   futex_do_wait         0.0 00:00:00
+     28 .NET Tiered Com Sl   futex_do_wait         0.0 00:00:00
+     29 spin-reader     Rl   -                    97.4 00:00:01
+     30 .NET SigHandler Sl   anon_pipe_read        0.0 00:00:00
+
+=== t0+2s (still waiting) ===
+/proc/self/task/29/stat field 3 (state):      R
+/proc/self/task/29/wchan:                     0
+/proc/self/task/29/status  State:	R (running)
+/proc/self/task/29/status  voluntary_ctxt_switches:	13
+/proc/self/task/29/status  nonvoluntary_ctxt_switches:	33
+/proc/self/task/29/schedstat:                 2247146154 1289668 47   (sum_exec_runtime run_delay pcount; 2247.146 ms on-CPU)
+
+--- main: write(wr, 1 byte) ---
+write returned 1
+reader: read returned 1 after 2308 ms; EAGAIN count = 13,563,805
+
+=== after wake (reader spinning until released) ===
+/proc/self/task/29/stat field 3 (state):      R
+/proc/self/task/29/wchan:                     0
+/proc/self/task/29/status  State:	R (running)
+/proc/self/task/29/status  voluntary_ctxt_switches:	13
+/proc/self/task/29/status  nonvoluntary_ctxt_switches:	33
+/proc/self/task/29/schedstat:                 2247824278 1289668 47   (sum_exec_runtime run_delay pcount; 2247.824 ms on-CPU)
+
+exit=0

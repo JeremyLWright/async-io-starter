@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    Lab starter test projects (LabNN.Tests) are expected to FAIL until the student fills in the TODOs.
+    They stay in AsyncIO.slnx so they build, but solution-wide `dotnet test AsyncIO.slnx` (Lab00 verify,
+    offline-check) skips them. Running the project directly (`dotnet test LabNN-Topic/LabNN.Tests/LabNN.Tests.csproj`)
+    still executes them. The matching solutions/LabNN/*.Solution.Tests projects compile the same test
+    sources against the reference solution and must be green.
+  -->
+  <PropertyGroup Condition="'$(IsStarterTests)' == 'true' and '$(SolutionPath)' != '' and '$(SolutionPath)' != '*Undefined*'">
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,433 @@
+# Course bibliography — single source of truth for every external work the course cites.
+#
+# Format: CSL-YAML (https://citeproc-js.readthedocs.io/en/latest/csl-json/markup.html), read by pandoc --citeproc.
+# Rendered (do not edit by hand): docs/bibliography.md and docs/bibliography.pdf, IEEE style, via `make bib`.
+#
+# Rules
+# - `id` is the stable citation key. Never rename or reuse one; scripts and docs cite it as [SRC @id].
+#   Key shape: author+year+word for named works; prefix:name for the rest
+#   (src: pinned source tree · man: man page · spec: · doc: vendor docs · tool:).
+# - `cited-in` and `for` are course fields (ignored by citeproc): files that name the work (ChNN = docs/chapters, WNN = docs/homework,
+#   LabNN = verification note or README; *.md = docs/), and what the work is evidence of. Update cited-in when you add a citation.
+# - Source code at a pinned tree is ONE entry per tree. Individual files stay inline as path:line (authoring-prompt.md);
+#   the tree entry gives the tag/commit and the URL template that turns path:line into a link.
+# - Only add a work after reading it. Version-pinned works carry the pin; unpinned web pages carry `accessed`.
+# - Keep entries grouped as below; the rendered list is numbered in file order.
+
+references:
+
+# ── Articles and books ────────────────────────────────────────────────────────────────────────────────
+
+- id: cleary2013
+  type: article-magazine
+  title: There Is No Thread
+  author: [{family: Cleary, given: Stephen}]
+  container-title: Stephen Cleary (blog)
+  issued: {date-parts: [[2013, 11, 21]]}
+  URL: https://blog.stephencleary.com/2013/11/there-is-no-thread.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Ch00, Ch01a, Ch01b, W00, W01, caveats.md, research.md, syllabus.md, vocabulary.md]
+  for: The course thesis; Windows completion chain (IRP/ISR/DPC/APC/IOCP), caveat #2.
+
+- id: kegel1999c10k
+  type: article-magazine
+  title: The C10K problem
+  container-title: kegel.com
+  author: [{family: Kegel, given: Dan}]
+  issued: {date-parts: [[1999]]}
+  note: Last updated 5 Feb. 2014
+  URL: http://www.kegel.com/c10k.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Ch00]
+  for: Origin of the 10,000-connection target; cdrom.com served 10,000 simultaneous clients in 1999.
+
+- id: corbet2005ldd3
+  type: book
+  title: "Linux Device Drivers, 3rd Edition"
+  author:
+    - {family: Corbet, given: Jonathan}
+    - {family: Rubini, given: Alessandro}
+    - {family: Kroah-Hartman, given: Greg}
+  publisher: "O'Reilly Media"
+  issued: {date-parts: [[2005]]}
+  URL: https://static.lwn.net/images/pdf/LDD3/ch06.pdf
+  note: Chapter 6, "Advanced Char Driver Operations" (section "Blocking I/O"); chapters are free at https://lwn.net/Kernel/LDD3/
+  accessed: {date-parts: [[2026, 11, 26]]}
+  cited-in: [Ch01a, Ch01b, caveats.md]
+  for: A driver's blocking read puts the caller to sleep in process context (caveat #4).
+
+- id: schmidt2000posa2
+  type: book
+  title: "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects"
+  author:
+    - {family: Schmidt, given: Douglas C.}
+    - {family: Stal, given: Michael}
+    - {family: Rohnert, given: Hans}
+    - {family: Buschmann, given: Frank}
+  publisher: Wiley
+  publisher-place: Chichester, UK
+  issued: {date-parts: [[2000]]}
+  ISBN: 978-0-471-60695-6
+  cited-in: [vocabulary.md]
+  for: Reactor and Proactor pattern names.
+
+- id: toub2018valuetask
+  type: article-magazine
+  title: Understanding the Whys, Whats, and Whens of ValueTask
+  author: [{family: Toub, given: Stephen}]
+  container-title: Microsoft .NET Blog
+  publisher: Microsoft
+  issued: {date-parts: [[2018, 11, 7]]}
+  URL: https://devblogs.microsoft.com/dotnet/understanding-the-whys-whats-and-whens-of-valuetask/
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: ValueTask await-once rules.
+
+- id: toub2019configureawait
+  type: article-magazine
+  title: ConfigureAwait FAQ
+  author: [{family: Toub, given: Stephen}]
+  container-title: Microsoft .NET Blog
+  publisher: Microsoft
+  issued: {date-parts: [[2019, 12, 12]]}
+  URL: https://devblogs.microsoft.com/dotnet/configureawait-faq/
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [caveats.md, research.md]
+  for: SynchronizationContext / TaskScheduler capture.
+
+- id: toub2023async
+  type: article-magazine
+  title: How Async/Await Really Works in C#
+  author: [{family: Toub, given: Stephen}]
+  container-title: Microsoft .NET Blog
+  publisher: Microsoft
+  issued: {date-parts: [[2023, 3, 16]]}
+  URL: https://devblogs.microsoft.com/dotnet/how-async-await-really-works/
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: Compiler lowering and method-builder walk-through.
+
+- id: toub2024perf9
+  type: article-magazine
+  title: Performance Improvements in .NET 9
+  author: [{family: Toub, given: Stephen}]
+  container-title: Microsoft .NET Blog
+  publisher: Microsoft
+  issued: {date-parts: [[2024, 9, 12]]}
+  URL: https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-9/
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: Pooling builders and socket paths; cite only sections tied to a source line.
+
+- id: toub2025perf10
+  type: article-magazine
+  title: Performance Improvements in .NET 10
+  author: [{family: Toub, given: Stephen}]
+  container-title: Microsoft .NET Blog
+  publisher: Microsoft
+  issued: {date-parts: [[2025, 9, 10]]}
+  URL: https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-10/
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: As above, for the pinned runtime.
+
+- id: fowler-diagscenarios
+  type: software
+  title: AspNetCoreDiagnosticScenarios
+  author: [{family: Fowler, given: David}]
+  publisher: GitHub
+  URL: https://github.com/davidfowl/AspNetCoreDiagnosticScenarios
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: Sync-over-async anti-patterns.
+
+# ── Language specifications ───────────────────────────────────────────────────────────────────────────
+
+- id: spec:ecma334-7
+  type: standard
+  title: "ECMA-334: C# Language Specification, 7th edition"
+  author: [{literal: Ecma International}]
+  edition: 7
+  issued: {date-parts: [[2023, 12]]}
+  URL: https://www.ecma-international.org/publications-and-standards/standards/ecma-334/
+  cited-in: [research.md]
+  for: "§15.15 async functions, §12.9.8 await expressions. Section numbers are for this edition (C# 7); the C# 8 draft renumbers await to §12.9.9."
+
+- id: spec:csharp-task-types
+  type: webpage
+  title: Async Task Types in C#
+  author: [{literal: .NET Foundation}]
+  container-title: dotnet/csharplang, proposals/csharp-7.0/task-types.md
+  URL: https://github.com/dotnet/csharplang/blob/main/proposals/csharp-7.0/task-types.md
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Ch08, research.md, syllabus.md]
+  for: Task-like types and AsyncMethodBuilderAttribute (builder shape).
+
+# ── Pinned source trees (path:line citations resolve against these) ───────────────────────────────────
+
+- id: src:linux-6.12
+  type: software
+  title: "Linux kernel source, tag v6.12 (commit adc21867)"
+  author: [{family: Torvalds, given: Linus}, {literal: others}]
+  version: v6.12 (adc218676eef25575469234709c2d87185ca223a)
+  URL: https://github.com/torvalds/linux/tree/v6.12
+  url-template: https://github.com/torvalds/linux/blob/v6.12/{path}#L{line}
+  cited-in: [Ch00, Ch01a, Ch01b, Ch02, Ch03, Ch05, Ch06, W00, W01, Lab00, Lab03, caveats.md, research.md]
+  for: Wait queues, epoll, socket wakeups, loopback path.
+
+- id: src:musl-1.2.6
+  type: software
+  title: "musl libc, tag v1.2.6"
+  author: [{family: Felker, given: Rich}, {literal: others}]
+  version: v1.2.6
+  URL: https://git.musl-libc.org/cgit/musl/tree/?h=v1.2.6
+  url-template: https://git.musl-libc.org/cgit/musl/tree/{path}?h=v1.2.6#n{line}
+  cited-in: [Ch00, Ch02, Ch05, Ch06, research.md]
+  for: Syscall wrappers (recv → recvfrom, epoll_wait → epoll_pwait), default thread stack size.
+
+- id: src:dotnet-runtime-10.0.14
+  type: software
+  title: "dotnet/runtime, tag v10.0.14 (commit 6aa72daa)"
+  author: [{literal: .NET Foundation and Contributors}]
+  version: v10.0.14 (6aa72daa24f66c01c3d7b6a32519e9d21396deec)
+  URL: https://github.com/dotnet/runtime/tree/v10.0.14
+  url-template: https://github.com/dotnet/runtime/blob/v10.0.14/{path}#L{line}
+  cited-in: [Ch00, Ch04, Ch05, Ch06, Ch07a, Ch09, Ch11, W00, W09, Lab03, Lab04, caveats.md, research.md, syllabus.md]
+  for: SocketAsyncEngine/SocketAsyncContext, System.Native, thread pool, async builders, BOTR design docs.
+
+- id: src:roslyn-02b35215
+  type: software
+  title: "dotnet/roslyn, commit 02b35215 (SDK 10.0.403)"
+  author: [{literal: .NET Foundation and Contributors}]
+  version: 02b3521586eb6dd9e6e4e62b6bec0f2e35b8cc60 (compiler toolset 5.9.0-1.26466.105, SDK 10.0.403)
+  URL: https://github.com/dotnet/roslyn/tree/02b3521586eb6dd9e6e4e62b6bec0f2e35b8cc60
+  url-template: https://github.com/dotnet/roslyn/blob/02b3521586eb6dd9e6e4e62b6bec0f2e35b8cc60/{path}#L{line}
+  cited-in: [Ch02, Ch04, W04, Lab00, Lab02, caveats.md, research.md, syllabus.md]
+  for: AsyncRewriter / AsyncMethodToStateMachineRewriter lowering; CS4004.
+
+- id: src:containers-common-seccomp
+  type: software
+  title: "containers/common: pkg/seccomp/seccomp.json"
+  author: [{literal: Containers project}]
+  URL: https://github.com/containers/common/blob/main/pkg/seccomp/seccomp.json
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Lab00, caveats.md, environment.md, research.md, vocabulary.md]
+  for: Podman default seccomp profile (no io_uring_*). The profile in force is the one on the Podman machine (research.md §1.0).
+
+# ── Linux man pages (man7.org, unpinned; cite section names, not line numbers) ─────────────────────────
+
+- id: man:read.2
+  type: webpage
+  title: read(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/read.2.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Ch00, Ch01a, Ch01b, Ch11, Lab05, syllabus.md]
+
+- id: man:write.2
+  type: webpage
+  title: write(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/write.2.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Ch06]
+
+- id: man:poll.2
+  type: webpage
+  title: poll(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/poll.2.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Ch11, syllabus.md]
+
+- id: man:epoll.7
+  type: webpage
+  title: epoll(7) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man7/epoll.7.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [Ch00, Ch05, caveats.md, research.md]
+
+- id: man:epoll_ctl.2
+  type: webpage
+  title: epoll_ctl(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/epoll_ctl.2.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [caveats.md, research.md]
+
+- id: man:eventfd.2
+  type: webpage
+  title: eventfd(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/eventfd.2.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+
+- id: man:timerfd_create.2
+  type: webpage
+  title: timerfd_create(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/timerfd_create.2.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+
+- id: man:pipe.7
+  type: webpage
+  title: pipe(7) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man7/pipe.7.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md, Ch01a, Ch01b]
+  for: F_GETPIPE_SZ and pipe capacity; read(2) on an empty pipe blocks, and with O_NONBLOCK fails with EAGAIN.
+
+- id: man:socket.7
+  type: webpage
+  title: socket(7) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man7/socket.7.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+
+- id: man:proc_pid_fdinfo.5
+  type: webpage
+  title: proc_pid_fdinfo(5) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man5/proc_pid_fdinfo.5.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: "The epoll tfd:/events: lines read from /proc/PID/fdinfo."
+
+- id: man:seccomp.2
+  type: webpage
+  title: seccomp(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/seccomp.2.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+
+# ── Vendor documentation ──────────────────────────────────────────────────────────────────────────────
+
+- id: doc:ms-threadpool-starvation
+  type: webpage
+  title: Debug ThreadPool Starvation
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET)
+  issued: {date-parts: [[2022, 4, 19]]}
+  URL: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-threadpool-starvation
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+
+- id: doc:ms-memory-guidelines
+  type: webpage
+  title: Memory\<T\> and Span\<T\> usage guidelines
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET)
+  issued: {date-parts: [[2025, 4, 9]]}
+  URL: https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: Rule 4, buffer ownership across await.
+
+- id: doc:ms-pipelines
+  type: webpage
+  title: System.IO.Pipelines
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET)
+  issued: {date-parts: [[2026, 3, 26]]}
+  URL: https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+
+- id: doc:ms-dotnet-counters
+  type: webpage
+  title: dotnet-counters
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET diagnostics)
+  URL: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters
+  accessed: {date-parts: [[2026, 11, 25]]}
+  version: "10.0.750501"
+  cited-in: [research.md]
+
+- id: doc:ms-dotnet-stack
+  type: webpage
+  title: dotnet-stack
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET diagnostics)
+  URL: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-stack
+  accessed: {date-parts: [[2026, 11, 25]]}
+  version: "10.0.750501"
+  cited-in: [research.md]
+
+- id: doc:ms-dotnet-dump
+  type: webpage
+  title: dotnet-dump
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET diagnostics)
+  URL: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump
+  accessed: {date-parts: [[2026, 11, 25]]}
+  version: "10.0.750501"
+  cited-in: [research.md]
+  for: dumpasync.
+
+- id: doc:ms-dotnet-trace
+  type: webpage
+  title: dotnet-trace
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET diagnostics)
+  URL: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace
+  accessed: {date-parts: [[2026, 11, 25]]}
+  version: "10.0.750501"
+  cited-in: [research.md]
+
+- id: doc:ms-dotnet-gcdump
+  type: webpage
+  title: dotnet-gcdump
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET diagnostics)
+  URL: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-gcdump
+  accessed: {date-parts: [[2026, 11, 25]]}
+  version: "10.0.750501"
+  cited-in: [Ch12]
+
+- id: doc:podman-run
+  type: webpage
+  title: podman-run(1)
+  author: [{literal: Podman project}]
+  container-title: Podman documentation
+  URL: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  version: "6.1.4"
+  cited-in: [environment.md, research.md]
+  for: --security-opt seccomp.
+
+- id: doc:podman-machine
+  type: webpage
+  title: podman-machine(1)
+  author: [{literal: Podman project}]
+  container-title: Podman documentation
+  URL: https://docs.podman.io/en/latest/markdown/podman-machine.1.html
+  accessed: {date-parts: [[2026, 11, 25]]}
+  version: "6.1.4"
+  cited-in: [research.md]
+  for: libkrun provider.
+
+# ── Tools ─────────────────────────────────────────────────────────────────────────────────────────────
+
+- id: tool:ilspy
+  type: software
+  title: "ILSpy / ilspycmd 11.2.0.10050"
+  author: [{literal: ICSharpCode team}]
+  version: "11.2.0.10050"
+  URL: https://github.com/icsharpcode/ILSpy
+  cited-in: [Ch02, Ch04, Ch07b, Ch08, Ch12, W04, Lab00, Lab02, caveats.md, environment.md, research.md, syllabus.md]
+  for: Checked-in state-machine captures; always -lv CSharp4 (caveat #59).
+
+- id: tool:sharplab
+  type: software
+  title: SharpLab
+  author: [{family: Shchekin, given: Andrey}]
+  URL: https://sharplab.io/
+  accessed: {date-parts: [[2026, 11, 25]]}
+  cited-in: [research.md]
+  for: Live lowering during the talk only; never a source for a checked-in claim.

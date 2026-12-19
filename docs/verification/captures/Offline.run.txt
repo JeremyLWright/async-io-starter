@@ -1,0 +1,29 @@
+dotnet restore AsyncIO.slnx --configfile nuget.offline.config --locked-mode
+  Determining projects to restore...
+  Restored /work/Lab00-Environment/Probes/SocketThreads/SocketThreads.csproj (in 65 ms).
+  Restored /work/Lab00-Environment/Lab00.Verify/Lab00.Verify.csproj (in 66 ms).
+  Restored /work/src/Shared/LinuxInterop/LinuxInterop.csproj (in 65 ms).
+  Restored /work/Lab00-Environment/Probes/IlShape/IlShape.csproj (in 65 ms).
+  Restored /work/src/Shared/LinuxInterop.Tests/LinuxInterop.Tests.csproj (in 77 ms).
+dotnet build AsyncIO.slnx -c Release --no-restore
+  LinuxInterop -> /work/.artifacts/bin/LinuxInterop/release/LinuxInterop.dll
+  SocketThreads -> /work/.artifacts/bin/SocketThreads/release/SocketThreads.dll
+  IlShape -> /work/.artifacts/bin/IlShape/release/IlShape.dll
+  Lab00.Verify -> /work/.artifacts/bin/Lab00.Verify/release/Lab00.Verify.dll
+  LinuxInterop.Tests -> /work/.artifacts/bin/LinuxInterop.Tests/release/LinuxInterop.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.74
+dotnet test AsyncIO.slnx -c Release --no-build
+Test run for /work/.artifacts/bin/LinuxInterop.Tests/release/LinuxInterop.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 17 ms - LinuxInterop.Tests.dll (net10.0)
+dotnet counters --version
+10.0.750501+ad724c4b85e7ae775e42f393c6e95a7557a57954
+dotnet ilspycmd --version
+ilspycmd: 11.2.0.10050
+ICSharpCode.Decompiler: 11.2.0.10050

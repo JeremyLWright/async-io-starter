@@ -1,0 +1,13 @@
+Documentation license
+
+Copyright (c) 2026 Jeremy Wright
+
+The course text in this repository (everything under `docs/`, the lab and demo `README.md` files, and
+the chapter scripts) is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+Summary: you may share and adapt the text for non-commercial purposes, with attribution and under the same
+license. The legal code is at https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode and governs.
+
+Source code is licensed under the MIT License, see LICENSE. Third-party material quoted in the docs
+(dotnet/runtime, Linux, musl and others) stays under its own license; it is cited, not relicensed.

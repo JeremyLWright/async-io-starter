@@ -1,0 +1,29 @@
+name: Errata
+description: Report an error in a chapter script, lab, test or worksheet
+labels: ["errata"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and line, or chapter and timestamp
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: The claim or behaviour, and what you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What you ran and saw
+      description: Command, output, and the result of `uname -r`, `dotnet --version`
+      render: shell
+  - type: textarea
+    id: lab00
+    attributes:
+      label: Output of `podman compose run --rm lab00` (last 20 lines)
+      render: shell

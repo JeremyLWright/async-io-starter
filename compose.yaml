@@ -1,0 +1,57 @@
+# Async I/O from First Principles — course environment. Run with `podman compose`.
+# Every service is native arm64 Alpine/musl. NEVER add `platform: linux/amd64`.
+# Containers run as root on purpose: diagnostic tool and target share one uid, so the
+# diagnostic IPC socket under $TMPDIR is reachable without extra setup.
+
+x-base: &base
+  build:
+    context: .
+    target: course
+  image: asyncio-course:local
+  platform: linux/arm64
+  init: true
+  working_dir: /work
+  volumes:
+    # VirtioFS bind mount: edit on macOS, build and run here. Never use a file on this mount
+    # as an I/O source for a demo (regular files can't be epoll'd anyway, and VirtioFS
+    # semantics differ from the kernel's own page cache behaviour).
+    - .:/work
+    # Keep NuGet cache and build output off the bind mount (speed + no host pollution).
+    - nuget:/nuget/packages
+    - artifacts:/work/.artifacts
+  environment:
+    - DOTNET_NOLOGO=1
+    - TMPDIR=/tmp
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+  # Seccomp: Podman's default profile (/usr/share/containers/seccomp.json) is enforced
+  # automatically; Lab00 asserts `Seccomp: 2`. It blocks io_uring_* (not listed → ERRNO).
+  tty: true
+  stdin_open: true
+
+services:
+  # Daily driver for every lab and chapter demo. Default seccomp profile, no extra capabilities:
+  # root + Yama ptrace_scope=0 is enough for strace -p / dotnet-dump against any pid in the container.
+  dev:
+    <<: *base
+
+  # Lab00: "am I native?" + tooling + ABI shim. Exit code 0 == environment OK.
+  lab00:
+    <<: *base
+    command: ["bash", "-lc", "make verify"]
+
+  # Offline proof: must build and test with no network at all.
+  offline:
+    <<: *base
+    network_mode: none
+    command: ["bash", "-lc", "make offline-check"]
+
+  # Ch09/Ch11 demos: CPU quota to show ProcessorCount vs nproc, engine count, and starvation timing.
+  constrained:
+    <<: *base
+    cpus: "1.5"
+    mem_limit: 1g
+
+volumes:
+  nuget: {}
+  artifacts: {}

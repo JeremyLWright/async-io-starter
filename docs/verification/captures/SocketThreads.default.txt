@@ -1,0 +1,26 @@
+=== default
+ProcessorCount=8 inline=(unset)
+main tid=126 comm=dotnet
+recv#0 n=1 continuation tid=135 comm='.NET TP Worker' isThreadPool=True
+recv#1 n=1 continuation tid=137 comm='.NET TP Worker' isThreadPool=True
+recv#2 n=1 continuation tid=137 comm='.NET TP Worker' isThreadPool=True
+threads: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x1, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x3, dotnet x1
+sockets-engines=1
+
+=== DOTNET_SYSTEM_NET_SOCKETS_INLINE_COMPLETIONS=1
+ProcessorCount=8 inline=1
+main tid=140 comm=dotnet
+recv#0 n=1 continuation tid=156 comm='.NET TP Worker' isThreadPool=True
+recv#1 n=1 continuation tid=156 comm='.NET TP Worker' isThreadPool=True
+recv#2 n=1 continuation tid=149 comm='.NET Sockets' isThreadPool=False
+threads: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x8, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x2, dotnet x1
+sockets-engines=8
+
+=== DOTNET_SYSTEM_NET_SOCKETS_THREAD_COUNT=3
+ProcessorCount=8 inline=(unset)
+main tid=2 comm=dotnet
+recv#0 n=1 continuation tid=170 comm='.NET TP Worker' isThreadPool=True
+recv#1 n=1 continuation tid=170 comm='.NET TP Worker' isThreadPool=True
+recv#2 n=1 continuation tid=170 comm='.NET TP Worker' isThreadPool=True
+threads: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x3, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x3, dotnet x1
+sockets-engines=3

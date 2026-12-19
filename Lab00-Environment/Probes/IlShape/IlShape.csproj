@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>IlShape</RootNamespace>
+    <!-- Keep the state machines easy to find in ilspycmd output. -->
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+</Project>

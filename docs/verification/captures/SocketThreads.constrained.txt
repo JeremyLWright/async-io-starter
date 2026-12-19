@@ -1,0 +1,9 @@
+150000 100000
+8
+ProcessorCount=2 inline=(unset)
+main tid=2 comm=dotnet
+recv#0 n=1 continuation tid=13 comm='.NET TP Worker' isThreadPool=True
+recv#1 n=1 continuation tid=13 comm='.NET TP Worker' isThreadPool=True
+recv#2 n=1 continuation tid=15 comm='.NET TP Worker' isThreadPool=True
+threads: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x1, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x2, dotnet x1
+sockets-engines=1

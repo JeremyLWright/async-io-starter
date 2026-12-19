@@ -1,0 +1,133 @@
+# Ch00 north star capture — 2026-11-10T00:29Z
+$ uname -r
+7.2.7-200.fc44.aarch64
+$ uname -m
+aarch64
+$ sh -c grep -E "^(Seccomp|CapEff):" /proc/self/status
+CapEff:	00000000800405fb
+Seccomp:	2
+$ sh -c dotnet --version; dotnet --list-runtimes | grep NETCore.App
+10.0.403
+Microsoft.NETCore.App 10.0.14 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+$ sh -c ulimit -n
+65536
+$ nproc
+8
+$ cat /proc/sys/fs/epoll/max_user_watches
+1651689
+
+## build
+$ dotnet build demos/Ch00-NorthStar/NorthStar/NorthStar.csproj -c Release --nologo -v q
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.70
+
+## >>> DEMO 1: start with --hold (stdin closed, so only SIGUSR1 fires the burst)
+$ dotnet .artifacts/bin/NorthStar/release/NorthStar.dll 10000 --hold </dev/null &
+pid=85 ProcessorCount=8 RLIMIT_NOFILE=65536 conns=10000
+threads before sockets: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET SynchManag x1, .NET Tiered Com x1, dotnet x1 (total 8)
+setup: 10000 connections, 10000 pending receives, 1971 ms
+completed so far: 0 (expect 0)
+threads: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x1, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x6, dotnet x1 (total 17)
+sockets-engines=1
+.NET Sockets tid=96 state=S wchan=ep_poll
+open fds: 20058
+epoll fd=52 registrations(tfd lines)=20001 first events mask=8000001d
+holding pid=85: Enter or `kill -USR1 85` fires the burst; SIGINT/SIGTERM exits
+PID=85
+
+## >>> DEMO 2: the screen — threads, fds, epoll registrations, CPU
+$ ps -T -o tid,comm,stat,wchan -p 85
+    TID COMMAND         STAT WCHAN
+     85 dotnet          Sl   futex_do_wait
+     89 .NET SynchManag Sl   poll_schedule_timeout.constprop.0
+     90 .NET EventPipe  Sl   poll_schedule_timeout.constprop.0
+     91 .NET DebugPipe  Sl   wait_for_partner
+     92 .NET Debugger   Sl   futex_do_wait
+     93 .NET Finalizer  Sl   futex_do_wait
+     94 .NET Tiered Com Sl   futex_do_wait
+     95 .NET SigHandler Sl   anon_pipe_read
+     96 .NET Sockets    Sl   ep_poll
+     97 .NET TP Worker  Sl   futex_do_wait
+     98 .NET TP Gate    Sl   futex_do_wait
+     99 .NET TP Worker  Sl   futex_do_wait
+    100 .NET TP Worker  Sl   futex_do_wait
+    101 .NET TP Worker  Sl   futex_do_wait
+    102 .NET TP Worker  Sl   futex_do_wait
+    103 .NET TP Worker  Sl   futex_do_wait
+    104 .NET Timer      Sl   futex_do_wait
+$ sh -c ls /proc/85/task | wc -l
+17
+$ sh -c grep -E '^(Threads|FDSize|VmRSS|VmHWM):' /proc/85/status
+FDSize:	32768
+VmHWM:	   78924 kB
+VmRSS:	   78924 kB
+Threads:	17
+$ sh -c ls /proc/85/fd | wc -l
+20060
+epoll fd(s): 52
+$ sh -c head -6 /proc/85/fdinfo/52
+pos:	0
+flags:	02000002
+mnt_id:	19
+ino:	1052
+tfd:    16344 events: 8000001d data:             3f9f  pos:0 ino:4868a sdev:a
+tfd:    16340 events: 8000001d data:             3f9d  pos:0 ino:48689 sdev:a
+$ sh -c grep -c '^tfd:' /proc/85/fdinfo/52
+20001
+$ sh -c grep '^tfd:' /proc/85/fdinfo/52 | awk '{print $4}' | sort | uniq -c
+  20001 8000001d
+# CPU: utime+stime (clock ticks, 100/s) sampled 3 s apart while idle
+ticks before=177 after=177 delta=0 over 3 s
+$ ps -o pid,nlwp,%cpu,rss,stat -p 85
+    PID NLWP %CPU   RSS STAT
+     85   16 11.0 78872 Sl
+
+## >>> DEMO 3: strace the sleeping engine, then fire the burst
+$ strace -f -p 85 -e trace=/epoll,recvmsg,recvfrom,sendmsg,sendto -o docs/verification/captures/Ch00.strace.txt &
+$ kill -USR1 85   # burst
+app exit code=0
+--- app output after burst:
+holding pid=85: Enter or `kill -USR1 85` fires the burst; SIGINT/SIGTERM exits
+burst: 10000 sends, 10000 receives completed, 10000 bytes, 5228 ms
+threads after burst: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x1, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x9, dotnet x1 (total 20)
+sockets-engines=1
+--- strace summary (docs/verification/captures/Ch00.strace.txt):
+# strace -f -p <pid> -e trace=/epoll,recvmsg,recvfrom,sendmsg,sendto — attached while idle, then SIGUSR1 burst
+# first 16 lines:
+96    epoll_pwait(52 <unfinished ...>
+85    --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_USER, si_pid=2, si_uid=0} ---
+103   sendto(56, "\1", 1, 0, NULL, 0)   = 1
+96    <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT, data=0x37}], 1024, -1, NULL, 8) = 1
+96    epoll_pwait(52 <unfinished ...>
+97    recvfrom(95, "\1", 16, 0, NULL, NULL) = 1
+103   sendto(59, "\1", 1, 0, NULL, 0)   = 1
+96    <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT, data=0x43}], 1024, -1, NULL, 8) = 1
+103   sendto(60, "\1", 1, 0, NULL, 0 <unfinished ...>
+96    epoll_pwait(52 <unfinished ...>
+103   <... sendto resumed>)             = 1
+96    <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT, data=0x45}], 1024, -1, NULL, 8) = 1
+103   sendto(61, "\1", 1, 0, NULL, 0 <unfinished ...>
+96    epoll_pwait(52 <unfinished ...>
+103   <... sendto resumed>)             = 1
+97    recvfrom(123 <unfinished ...>
+# counts by syscall:
+   8248 epoll_pwait(
+  10000 recvfrom(
+  10000 sendto(
+# epoll_pwait returns by event count (field after resumed/= ):
+   6498 1
+   1748 2
+      1 6
+# distinct tids seen in epoll_pwait:
+96 
+# distinct tids seen in recvfrom/recvmsg (the TP workers doing the I/O):
+100 101 102 20244 20245 20246 97 99 
+# distinct tids seen in sendto/sendmsg:
+103 
+# recvfrom results (EAGAIN = try-first on an empty socket; 1 = the byte):
+  10000 1
+# done

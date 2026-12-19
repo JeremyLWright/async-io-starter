@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/LinuxInterop/LinuxInterop.csproj" />
+    <Project Path="src/Shared/LinuxInterop.Tests/LinuxInterop.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Lab00-Environment/">
+    <Project Path="Lab00-Environment/Lab00.Verify/Lab00.Verify.csproj" />
+  </Folder>
+  <Folder Name="/Lab00-Environment/Probes/">
+    <!-- FixedAwait is intentionally excluded: it must fail to compile (CS4004 probe). -->
+    <Project Path="Lab00-Environment/Probes/IlShape/IlShape.csproj" />
+    <Project Path="Lab00-Environment/Probes/SocketThreads/SocketThreads.csproj" />
+  </Folder>
+  <Folder Name="/demos/">
+    <Project Path="demos/Ch00-NorthStar/NorthStar/NorthStar.csproj" />
+    <Project Path="demos/Ch01-Sleeping/BlockedThread/BlockedThread.csproj" />
+  </Folder>
+</Solution>

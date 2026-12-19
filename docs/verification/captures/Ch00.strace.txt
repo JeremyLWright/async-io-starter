@@ -1,0 +1,34 @@
+# strace -f -p <pid> -e trace=/epoll,recvmsg,recvfrom,sendmsg,sendto — attached while idle, then SIGUSR1 burst
+# first 16 lines:
+96    epoll_pwait(52 <unfinished ...>
+85    --- SIGUSR1 {si_signo=SIGUSR1, si_code=SI_USER, si_pid=2, si_uid=0} ---
+103   sendto(56, "\1", 1, 0, NULL, 0)   = 1
+96    <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT, data=0x37}], 1024, -1, NULL, 8) = 1
+96    epoll_pwait(52 <unfinished ...>
+97    recvfrom(95, "\1", 16, 0, NULL, NULL) = 1
+103   sendto(59, "\1", 1, 0, NULL, 0)   = 1
+96    <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT, data=0x43}], 1024, -1, NULL, 8) = 1
+103   sendto(60, "\1", 1, 0, NULL, 0 <unfinished ...>
+96    epoll_pwait(52 <unfinished ...>
+103   <... sendto resumed>)             = 1
+96    <... epoll_pwait resumed>, [{events=EPOLLIN|EPOLLOUT, data=0x45}], 1024, -1, NULL, 8) = 1
+103   sendto(61, "\1", 1, 0, NULL, 0 <unfinished ...>
+96    epoll_pwait(52 <unfinished ...>
+103   <... sendto resumed>)             = 1
+97    recvfrom(123 <unfinished ...>
+# counts by syscall:
+   8248 epoll_pwait(
+  10000 recvfrom(
+  10000 sendto(
+# epoll_pwait returns by event count (field after resumed/= ):
+   6498 1
+   1748 2
+      1 6
+# distinct tids seen in epoll_pwait:
+96 
+# distinct tids seen in recvfrom/recvmsg (the TP workers doing the I/O):
+100 101 102 20244 20245 20246 97 99 
+# distinct tids seen in sendto/sendmsg:
+103 
+# recvfrom results (EAGAIN = try-first on an empty socket; 1 = the byte):
+  10000 1

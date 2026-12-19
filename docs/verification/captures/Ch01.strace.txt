@@ -1,0 +1,175 @@
+
+# date: 2026-11-10T00:28:39Z
+# uname -r: 7.2.7-200.fc44.aarch64
+# uname -m: aarch64
+# dotnet: 10.0.403
+# musl: /lib/ld-musl-aarch64.so.1
+# seccomp: Seccomp: 2
+# image digest (Dockerfile FROM): sha256:0e48c2842016564ae999d6c8e76962662f7acfb36b33da1e8d44c16fdebdc6fc
+# dotnet/runtime tag cited: v10.0.14 (Dockerfile LABEL course.runtime_tag); Linux source cited: v6.12
+
+$ strace -f -T -e trace=read,write,pipe2 -e signal=none -o /dev/stdout -- dotnet .artifacts/bin/BlockedThread/release/BlockedThread.dll
+22    read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000060>
+22    read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000061>
+22    read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000061>
+22    read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000076>
+22    read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000060>
+22    read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000061>
+22    read(3, "601 619 0:41 /jeremy/art/Async\\0"..., 1024) = 1024 <0.000084>
+22    read(3, "fable_nuget/_data /nuget/package"..., 1024) = 1024 <0.000109>
+22    read(3, "64\n613 619 0:31 /containers/stor"..., 1024) = 1024 <0.000081>
+22    read(3, "rs/storage/overlay/d0fcc7fa3cbcd"..., 1024) = 1024 <0.000068>
+22    read(3, "56b8b14b1292a/diff:/var/lib/cont"..., 1024) = 1024 <0.000090>
+22    read(3, "2bc316316e000c44eb09b3d1a8d1c3be"..., 1024) = 1024 <0.000062>
+22    read(3, "odev - tmpfs tmpfs rw,seclabel,s"..., 1024) = 622 <0.000131>
+22    read(3, "", 1024)                 = 0 <0.000078>
+22    read(3, "0::/\n", 1024)           = 5 <0.000069>
+22    pipe2([3, 4], O_CLOEXEC)          = 0 <0.000063>
+23    read(5, "0-7\n", 1024)            = 4 <0.000064>
+22    read(8, "0-7\n", 1024)            = 4 <0.000060>
+22    read(8, "max 100000\n", 1024)     = 11 <0.000062>
+22    read(9, "(T\250\3371y,d\6jwS7\323\316\4", 16) = 16 <0.000060>
+22    read(10, "22 (dotnet) R 2 2 1 0 -1 4194304"..., 1024) = 311 <0.000067>
+24    read(11, "0-7\n", 1024)           = 4 <0.000062>
+22    read(11, "0-7\n", 1024)           = 4 <0.000062>
+22    read(11, "601 619 0:41 /jeremy/art/Async\\0"..., 1024) = 1024 <0.000076>
+22    read(11, "fable_nuget/_data /nuget/package"..., 1024) = 1024 <0.000064>
+22    read(11, "64\n613 619 0:31 /containers/stor"..., 1024) = 1024 <0.000110>
+22    read(11, "rs/storage/overlay/d0fcc7fa3cbcd"..., 1024) = 1024 <0.000059>
+22    read(11, "56b8b14b1292a/diff:/var/lib/cont"..., 1024) = 1024 <0.000060>
+22    read(11, "2bc316316e000c44eb09b3d1a8d1c3be"..., 1024) = 1024 <0.000064>
+22    read(11, "odev - tmpfs tmpfs rw,seclabel,s"..., 1024) = 622 <0.000066>
+22    read(11, "", 1024)                = 0 <0.000094>
+22    read(11, "0::/\n", 1024)          = 5 <0.000096>
+22    read(11, "22 (dotnet) R 2 2 1 0 -1 4194560"..., 1024) = 311 <0.000069>
+22    read(11, "22 (dotnet) R 2 2 1 0 -1 4194560"..., 1024) = 311 <0.000064>
+25    read(11, "0-7\n", 1024)           = 4 <0.000086>
+26    read(12, "0-7\n", 1024)           = 4 <0.000063>
+26    pipe2([12, 13], O_CLOEXEC)        = 0 <0.000062>
+22    write(13, "*", 1 <unfinished ...>
+26    read(12 <unfinished ...>
+22    <... write resumed>)              = 1 <0.000063>
+26    <... read resumed>, "*", 1)       = 1 <0.000069>
+22    read(14, "22 (dotnet) R 2 2 1 0 -1 4194560"..., 1024) = 311 <0.000072>
+22    read(12, "max\n", 1024)           = 4 <0.000063>
+22    read(12, "max\n", 1024)           = 4 <0.000058>
+22    read(12, "MemTotal:        7525172 kB\nMemF"..., 1024) = 1024 <0.000063>
+27    read(12, "0-7\n", 1024)           = 4 <0.000061>
+27    pipe2([12, 13], O_CLOEXEC)        = 0 <0.000095>
+27    read(12 <unfinished ...>
+22    write(14, ".NET Finalizer", 14)   = 14 <0.000053>
+22    write(13, "*", 1)                 = 1 <0.000075>
+27    <... read resumed>, "*", 1)       = 1 <0.001015>
+28    read(14, "0-7\n", 1024)           = 4 <0.000063>
+28    pipe2([14, 15], O_CLOEXEC)        = 0 <0.000060>
+28    read(14 <unfinished ...>
+22    write(16, ".NET Tiered Com", 15)  = 15 <0.000083>
+22    write(15, "*", 1)                 = 1 <0.000071>
+28    <... read resumed>, "*", 1)       = 1 <0.000742>
+22    read(14, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000061>
+22    read(18, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000090>
+22    read(18, "601 619 0:41 /jeremy/art/Async\\0"..., 1024) = 1024 <0.000081>
+22    read(18, "fable_nuget/_data /nuget/package"..., 1024) = 1024 <0.000066>
+22    read(18, "64\n613 619 0:31 /containers/stor"..., 1024) = 1024 <0.000093>
+22    read(18, "rs/storage/overlay/d0fcc7fa3cbcd"..., 1024) = 1024 <0.000063>
+22    read(18, "56b8b14b1292a/diff:/var/lib/cont"..., 1024) = 1024 <0.000060>
+22    read(18, "2bc316316e000c44eb09b3d1a8d1c3be"..., 1024) = 1024 <0.000065>
+22    read(18, "odev - tmpfs tmpfs rw,seclabel,s"..., 1024) = 622 <0.000070>
+22    read(18, "", 1024)                = 0 <0.000107>
+22    read(18, "0::/\n", 1024)          = 5 <0.000062>
+22    pipe2([18, 19], O_CLOEXEC)        = 0 <0.000063>
+22    pipe2([32, 33], O_CLOEXEC)        = 0 <0.000063>
+29    read(34, "0-7\n", 1024)           = 4 <0.000057>
+29    pipe2([34, 35], O_CLOEXEC)        = 0 <0.000062>
+29    read(34 <unfinished ...>
+22    write(36, "blocked-reader", 14)   = 14 <0.000092>
+22    write(35, "*", 1)                 = 1 <0.000068>
+29    <... read resumed>, "*", 1)       = 1 <0.001642>
+29    read(32 <unfinished ...>
+22    read(35, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000039>
+22    read(35, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000042>
+22    read(35, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 960) = 960 <0.000038>
+22    read(35, "\377P\177Yw\360\274F", 8) = 8 <0.000060>
+22    pipe2([38, 39], O_CLOEXEC)        = 0 <0.000065>
+30    read(38 <unfinished ...>
+22    write(34, "mode: blocking read\n", 20mode: blocking read
+) = 20 <0.000063>
+22    write(34, "pid: 22  reader tid: 29  thread "..., 53pid: 22  reader tid: 29  thread name: blocked-reader
+) = 53 <0.000095>
+22    write(34, "pipe: rd=32 wr=33 flags=O_CLOEXE"..., 34pipe: rd=32 wr=33 flags=O_CLOEXEC
+) = 34 <0.000093>
+22    write(34, "kernel: 7.2.7-200.fc44.aarch64\n", 31kernel: 7.2.7-200.fc44.aarch64
+) = 31 <0.000060>
+22    write(34, "\n", 1
+)                = 1 <0.000307>
+22    write(34, "=== t0  (reader in read(2), pipe"..., 44=== t0  (reader in read(2), pipe empty) ===
+) = 44 <0.000046>
+22    write(34, "/proc/self/task/29/stat field 3 "..., 48/proc/self/task/29/stat field 3 (state):      S
+) = 48 <0.000050>
+22    write(34, "/proc/self/task/29/wchan:       "..., 61/proc/self/task/29/wchan:                     anon_pipe_read
+) = 61 <0.000136>
+22    write(34, "/proc/self/task/29/status  State"..., 47/proc/self/task/29/status  State:	S (sleeping)
+) = 47 <0.000052>
+22    write(34, "/proc/self/task/29/status  volun"..., 55/proc/self/task/29/status  voluntary_ctxt_switches:	54
+) = 55 <0.000069>
+22    write(34, "/proc/self/task/29/status  nonvo"..., 57/proc/self/task/29/status  nonvoluntary_ctxt_switches:	0
+) = 57 <0.000103>
+22    write(34, "/proc/self/task/29/schedstat:   "..., 117/proc/self/task/29/schedstat:                 494251 15250 54   (sum_exec_runtime run_delay pcount; 0.494 ms on-CPU)
+) = 117 <0.000077>
+22    write(34, "\n", 1
+)                = 1 <0.000074>
+22    write(34, "=== t0+2s (still waiting) ===\n", 30=== t0+2s (still waiting) ===
+) = 30 <0.000141>
+22    write(34, "/proc/self/task/29/stat field 3 "..., 48/proc/self/task/29/stat field 3 (state):      S
+) = 48 <0.000135>
+22    write(34, "/proc/self/task/29/wchan:       "..., 61/proc/self/task/29/wchan:                     anon_pipe_read
+) = 61 <0.000188>
+22    write(34, "/proc/self/task/29/status  State"..., 47/proc/self/task/29/status  State:	S (sleeping)
+) = 47 <0.000874>
+22    write(34, "/proc/self/task/29/status  volun"..., 55/proc/self/task/29/status  voluntary_ctxt_switches:	54
+) = 55 <0.000167>
+22    write(34, "/proc/self/task/29/status  nonvo"..., 57/proc/self/task/29/status  nonvoluntary_ctxt_switches:	0
+) = 57 <0.000367>
+22    write(34, "/proc/self/task/29/schedstat:   "..., 117/proc/self/task/29/schedstat:                 494251 15250 54   (sum_exec_runtime run_delay pcount; 0.494 ms on-CPU)
+) = 117 <0.000284>
+22    write(34, "\n", 1
+)                = 1 <0.000223>
+22    write(34, "--- main: write(wr, 1 byte) ---\n", 32--- main: write(wr, 1 byte) ---
+) = 32 <0.000257>
+22    write(33, "\1", 1)                = 1 <0.000173>
+29    <... read resumed>, "\1", 1)      = 1 <2.419677>
+22    write(34, "write returned 1\n", 17write returned 1
+) = 17 <0.000113>
+22    write(34, "reader: read returned 1 after 24"..., 38reader: read returned 1 after 2420 ms
+) = 38 <0.000105>
+22    write(34, "\n", 1
+)                = 1 <0.000214>
+22    write(34, "=== after wake (reader spinning "..., 52=== after wake (reader spinning until released) ===
+) = 52 <0.000083>
+22    write(34, "/proc/self/task/29/stat field 3 "..., 48/proc/self/task/29/stat field 3 (state):      R
+) = 48 <0.000192>
+22    write(34, "/proc/self/task/29/wchan:       "..., 48/proc/self/task/29/wchan:                     0
+) = 48 <0.000182>
+22    write(34, "/proc/self/task/29/status  State"..., 46/proc/self/task/29/status  State:	R (running)
+) = 46 <0.000146>
+22    write(34, "/proc/self/task/29/status  volun"..., 56/proc/self/task/29/status  voluntary_ctxt_switches:	122
+) = 56 <0.000163>
+22    write(34, "/proc/self/task/29/status  nonvo"..., 57/proc/self/task/29/status  nonvoluntary_ctxt_switches:	0
+) = 57 <0.000122>
+22    write(34, "/proc/self/task/29/schedstat:   "..., 120/proc/self/task/29/schedstat:                 1104205 489541 144   (sum_exec_runtime run_delay pcount; 1.104 ms on-CPU)
+) = 120 <0.000146>
+22    write(34, "\n", 1
+)                = 1 <0.000090>
+29    +++ exited with 0 +++
+22    write(4, "\1", 1)                 = 1 <0.000087>
+23    read(3, "\1", 1)                  = 1 <0.000149>
+23    read(3, "", 1)                    = 0 <0.000071>
+30    <... read resumed> <unfinished ...>) = ?
+26    +++ exited with 0 +++
+25    +++ exited with 0 +++
+24    +++ exited with 0 +++
+23    +++ exited with 0 +++
+27    +++ exited with 0 +++
+30    +++ exited with 0 +++
+28    +++ exited with 0 +++
+22    +++ exited with 0 +++

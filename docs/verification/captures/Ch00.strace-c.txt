@@ -1,0 +1,47 @@
+# Ch00 full-run syscall counts, N=1000 (traced run; timings are not representative) — 2026-11-10T00:30Z, 7.2.7-200.fc44.aarch64
+$ strace -f -c -e trace=/epoll,recvfrom,recvmsg,sendto,connect,accept4,socket -- dotnet .artifacts/bin/NorthStar/release/NorthStar.dll 1000
+pid=10 ProcessorCount=8 RLIMIT_NOFILE=65536 conns=1000
+threads before sockets: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET SynchManag x1, .NET Tiered Com x1, dotnet x1 (total 8)
+setup: 1000 connections, 1000 pending receives, 2637 ms
+completed so far: 0 (expect 0)
+threads: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x1, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x8, dotnet x1 (total 19)
+sockets-engines=1
+.NET Sockets tid=18 state=S wchan=ep_poll
+open fds: 2060
+epoll fd=52 registrations(tfd lines)=2001 first events mask=8000001d
+burst: 1000 sends, 1000 receives completed, 1000 bytes, 215 ms
+threads after burst: .NET Debugger x1, .NET DebugPipe x1, .NET EventPipe x1, .NET Finalizer x1, .NET SigHandler x1, .NET Sockets x1, .NET SynchManag x1, .NET Tiered Com x1, .NET Timer x1, .NET TP Gate x1, .NET TP Worker x8, dotnet x1 (total 19)
+sockets-engines=1
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 53.77    1.026527         285      3591           epoll_pwait
+ 16.25    0.310290         155      2001           epoll_ctl
+  7.62    0.145512          72      2000      1000 recvfrom
+  6.30    0.120257         120      1001         1 accept4
+  5.98    0.114086         114      1000      1000 connect
+  5.20    0.099289          99      1000           sendto
+  4.87    0.092972          92      1005           socket
+  0.00    0.000006           6         1           epoll_create1
+------ ----------- ----------- --------- --------- ----------------
+100.00    1.908939         164     11599      2001 total
+
+$ strace -f -e trace=epoll_create1,epoll_ctl,recvfrom -o raw -- dotnet NorthStar.dll 1000   # registration shape
+# first epoll_create1 and first 4 epoll_ctl lines:
+32    epoll_create1(EPOLL_CLOEXEC)      = 52
+41    epoll_ctl(52, EPOLL_CTL_ADD, 53, {events=EPOLLIN|EPOLLOUT|EPOLLET, data=0}) = 0
+32    epoll_ctl(52, EPOLL_CTL_ADD, 59, {events=EPOLLIN|EPOLLOUT|EPOLLET, data=0x1}) = 0
+32    epoll_ctl(52, EPOLL_CTL_ADD, 58, {events=EPOLLIN|EPOLLOUT|EPOLLET, data=0x2}) = 0
+32    epoll_ctl(52, EPOLL_CTL_ADD, 60, {events=EPOLLIN|EPOLLOUT|EPOLLET, data=0x3}) = 0
+# first 3 recvfrom lines (try-first on an empty socket):
+43    recvfrom(63, 0xfffc18035728, 16, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+43    recvfrom(76 <unfinished ...>
+43    recvfrom(72, 0xfffc18036348, 16, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+# epoll_ctl by op:
+   2001 EPOLL_CTL_ADD
+# epoll_ctl event masks:
+   2001 EPOLLIN|EPOLLOUT|EPOLLET
+# recvfrom results:
+   1000 -1 EAGAIN
+   1000 1
+# distinct tids issuing epoll_ctl:
+4

@@ -1,0 +1,125 @@
+bash Lab00-Environment/verify.sh
+
+## Identity (the kernel is the Podman machine VM's, not macOS)
+date:            2026-11-10T00:07:27Z
+arch:            aarch64
+kernel:          7.2.7-200.fc44.aarch64
+distro:          Alpine 3.24.4
+libc:            /lib/ld-musl-aarch64.so.1
+dotnet sdk:      10.0.403
+runtime:         Microsoft.AspNetCore.App 10.0.14 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+runtime:         Microsoft.NETCore.App 10.0.14 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+rid:             linux-musl-arm64
+pagesize:        4096
+nproc:           8    cpu.max: max 100000
+seccomp:         Seccomp: 2   (0 = unconfined, 2 = filter; Podman default profile)
+yama:            ptrace_scope=0
+nofile:          65536    stack(ulimit -s): 8192 KiB
+pipe-max-size:   1048576
+epoll watches:   1651689
+capabilities:    CapEff:	00000000800405fb
+PASS uname -m is aarch64
+PASS RID is linux-musl-arm64
+PASS seccomp filter active (Seccomp: 2)
+
+## ABI shim (C compiler's view of struct epoll_event)
+machine=aarch64
+sizeof=16 offsetof_events=0 offsetof_data=8
+EPOLLIN=0x1 EPOLLOUT=0x4 EPOLLERR=0x8 EPOLLHUP=0x10 EPOLLRDHUP=0x2000 EPOLLONESHOT=0x40000000 EPOLLET=0x80000000
+sizeof_size_t=8 sizeof_ssize_t=8 sizeof_long=8
+pagesize=4096
+libc_default_thread_stack=131072 guard=8192
+PASS shim reports sizeof=16 offsetof_data=8
+
+## Tooling present and runnable on musl/arm64
+PASS strace
+PASS ps -T (procps-ng, BusyBox ps lacks -T)
+PASS gcc
+PASS mpstat (sysstat)
+PASS dotnet-counters
+PASS dotnet-trace
+PASS dotnet-dump
+PASS dotnet-stack
+PASS dotnet-gcdump
+PASS ilspycmd
+dotnet-counters: 10.0.750501+ad724c4b85e7ae775e42f393c6e95a7557a57954
+ilspycmd:        ilspycmd: 11.2.0.10050
+
+## Build (Release)
+PASS dotnet build
+
+## Lab00.Verify (managed checks: libc resolution, page size, ABI, EAGAIN, epoll, EPERM)
+PASS arch: Arm64
+PASS rid: linux-musl-arm64 (Alpine/musl prints linux-musl-arm64; glibc prints linux-arm64)
+INFO os: Alpine Linux v3.24
+INFO framework: .NET 10.0.14
+INFO kernel: 7.2.7-200.fc44.aarch64
+PASS libc-resolve: [LibraryImport("libc")] getpid()=428 == Environment.ProcessId=428
+INFO libc: musl (/lib/ld-musl-aarch64.so.1)
+PASS pagesize: sysconf(_SC_PAGESIZE)=4096 Environment.SystemPageSize=4096
+INFO shim: machine=aarch64 sizeof=16 offsetof_events=0 offsetof_data=8 EPOLLIN=0x1 EPOLLOUT=0x4 EPOLLERR=0x8 EPOLLHUP=0x10 EPOLLRDHUP=0x2000 EPOLLONESHOT=0x40000000 EPOLLET=0x80000000 sizeof_size_t=8 sizeof_ssize_t=8 sizeof_long=8 pagesize=4096 libc_default_thread_stack=131072 guard=8192
+PASS epoll_event-abi: managed sizeof=16 offsetof(data)=8; shim agrees=True
+PASS EPOLLET-bit31: 0x80000000
+PASS pipe2: rd=62 wr=63
+PASS read-empty-nonblocking: read()=-1 errno=EAGAIN
+PASS pipe-full: EAGAIN
+INFO pipe-capacity-measured: 65536 bytes = 16 pages
+INFO pipe-max-size-sysctl: 1048576
+PASS eventfd: fd=62
+PASS timerfd_create: fd=63
+PASS epoll_create1: epfd=64
+PASS epoll_ctl-add-eventfd: errno 0
+PASS epoll_ctl-regular-file-EPERM: rc=-1 errno=EPERM
+PASS epoll_wait-empty: n=0
+PASS epoll_wait-ready: n=1 events=0x1 data=62
+INFO fdinfo-epfd: pos:	0 | flags:	02000002 | mnt_id:	19 | ino:	1052 | tfd:       62 events: 80000019 data:               3e  pos:0 ino:41c sdev:11
+INFO managed-thread-stack: 1574880 bytes (1537 KiB) via pthread_getattr_np
+INFO ProcessorCount: 8
+INFO nproc-sysconf: 8
+INFO cpu.max: max 100000
+INFO seccomp: Seccomp:	2  (0=none/unconfined, 2=filter/builtin profile)
+INFO epoll-max_user_watches: 1651689
+INFO threads-now: 9
+INFO thread-names: dotnet, .NET SynchManag, .NET EventPipe, .NET DebugPipe, .NET Debugger, .NET Finalizer, .NET Tiered Com, .NET SigHandler, .NET Sockets
+INFO gc-server: False
+RESULT failures=0
+
+## strace of a child under the default seccomp profile (no extra capability)
+PASS strace -f of a child process works
+syscalls observed (name → count):
+       11 pipe2
+        3 epoll_pwait
+        2 epoll_ctl
+        2 epoll_create1
+        1 timerfd_create
+        1 eventfd2
+sample lines:
+  <... epoll_pwait resumed> <unfinished ...>) = ?
+  epoll_pwait(57 <unfinished ...>
+  epoll_pwait(64, [], 4, 0, NULL, 8) = 0
+  epoll_pwait(64, [{events=EPOLLIN, data=0x3e}], 4, 0, NULL, 8) = 1
+  eventfd2(0, EFD_CLOEXEC|EFD_NONBLOCK) = 62
+  pipe2([12, 13], O_CLOEXEC)        = 0
+  pipe2([14, 15], O_CLOEXEC)        = 0
+  pipe2([18, 19], O_CLOEXEC)        = 0
+libc resolution probes seen by the runtime (open/openat of libc*):
+  openat(AT_FDCWD, "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.14/libc.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+  openat(AT_FDCWD, "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.14/libclrjit.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 18
+  openat(AT_FDCWD, "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.14/libcoreclr.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 3
+  openat(AT_FDCWD, "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.14/libcoreclr.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 8
+  openat(AT_FDCWD, "/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.14/libcoreclrtraceptprovider.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 3
+  openat(AT_FDCWD, "/work/.artifacts/bin/Lab00.Verify/release/libc.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+
+## Tests (ABI test must pass natively; would fail under x86-64 emulation)
+PASS dotnet test
+
+## Diagnostic IPC socket location (tool and target must share TMPDIR, uid, container)
+TMPDIR=/tmp uid=0
+  /tmp/dotnet-diagnostic-274-22302-socket
+  /tmp/dotnet-diagnostic-275-22302-socket
+  /tmp/dotnet-diagnostic-276-22302-socket
+  /tmp/dotnet-diagnostic-277-22302-socket
+  /tmp/dotnet-diagnostic-358-22397-socket
+
+## RESULT
+LAB00 OK: native arm64, musl, tooling and ABI verified
