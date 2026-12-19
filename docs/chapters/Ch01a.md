@@ -4,7 +4,7 @@ Script for a senior .NET team on arm64 Linux. Part 1 of 2; Ch01b covers loopback
 
 **Numbers vary run to run; narrate what is on screen.** Timings (`2323 ms`, `2.419677 s`), the context-switch counts, tids and fd numbers differ between runs; the figures below are one run's [RUN], not targets. What must hold every run: the blocked reader is `S` with `wchan` in the pipe read function; `sum_exec_runtime`, `voluntary_ctxt_switches` and `nonvoluntary_ctxt_switches` are identical in the t0 and t0 + 2 s samples; after the write the reader is `R` and `wchan` is `0`.
 
-**Caution on `strace -f` and `stat`.** Under `strace -f` the tracer stops the traced thread, so `stat` field 3 can read `t` (tracing stop) after the wake while `status` says `R`. DEMO 2 therefore shows only the three syscall lines; read `stat` and `wchan` in DEMO 1, never under `strace` [RUN: observed on the terminal tape, `docs/review/Ch01-tape.md`] (disagreement #7).
+**Caution on `strace -f` and `stat`.** Under `strace -f` the tracer stops the traced thread, so `stat` field 3 can read `t` (tracing stop) after the wake while `status` says `R`. DEMO 2 therefore shows only the three syscall lines; read `stat` and `wchan` in DEMO 1, never under `strace` [RUN: observed on the terminal tape, `docs/review/Ch01-tape.md` (not published)] (disagreement #7).
 
 ---
 
@@ -132,7 +132,7 @@ Who is running? The kernel, in interrupt then softirq context, on the interrupte
 | After the write: `R`, `wchan 0`, `sum_exec_runtime 1198043`; `read` returned `1` after 2323 ms | [RUN] | `Ch01.blocked.txt:46-56` |
 | `ps -T`: `blocked-reader Sl anon_pipe_read 0.0` | [RUN] | `Ch01.blocked.txt:35` |
 | One `read` 2.419677 s long; the write 0.000173 s; no syscalls from the reader in between | [RUN] | `Ch01.strace.txt:88, 139-140` |
-| Under `strace -f`, `stat` field 3 can read `t` while `status` says `R` | [RUN] | `docs/review/Ch01-tape.md` (terminal tape observation, not a checked-in capture) |
+| Under `strace -f`, `stat` field 3 can read `t` while `status` says `R` | [RUN] | `docs/review/Ch01-tape.md` (not published) (terminal tape observation, not a checked-in capture) |
 | `read` on an empty pipe blocks; with `O_NONBLOCK` it fails with `EAGAIN` | [SRC] | `@man:pipe.7` |
 | `pipe_read` waits via `wait_event_interruptible_exclusive`; `pipe_readable` is a `READ_ONCE` check | [SRC] | `fs/pipe.c:390`, `:211-216`; `v6.12` names it `pipe_read` (`:251`), the VM kernel reports `anon_pipe_read` [RUN] |
 | Register entry + set state, then test condition, then `schedule()` | [SRC] | `wait.h:299-321, 616-627`; `kernel/sched/wait.c:261-300` |

@@ -93,7 +93,7 @@ Prints `machine`, `sizeof/offsetof` of `struct epoll_event`, the `EPOLL*` consta
 | Lab02 | `dev` | pure C# | — |
 | Lab03 | `dev` | `epoll_create1/ctl/pwait`, `eventfd2`, `timerfd_create`, `/proc/self/fdinfo` | all exercised by `Lab00.Verify` |
 | Lab04/05 | `dev` | `socketpair`, loopback TCP, `ps -T`, `/proc/<pid>/task` | `SocketThreads` probe over loopback; `ps -T` works |
-| Lab06 | `dev` | BDN spawns child `dotnet` processes; `strace -c -f` of a child | BDN 0.15.8 runs on musl/arm64 [RUN: `docs/verification/captures/Lab06.bdn.txt`] |
+| Lab06 | `dev` | BDN spawns child `dotnet` processes; `strace -c -f` of a child | BDN 0.15.8 runs on musl/arm64 [RUN: `docs/verification/captures/Lab06.bdn.txt` (available in R11)] |
 | Lab07 M1 | `dev` | `dotnet counters`, `dotnet stack`, `dotnet dump collect/analyze` against a running pid | all four worked (`captures/DiagTools.default.txt`) |
 | Lab07 M2 | `dev` | `strace -p <pid>` against a pid you did not spawn | attaches without any capability: root, Yama `ptrace_scope=0`, default seccomp allows `ptrace` |
 | Ch09/Ch11 demos | `constrained` | cgroup quota | `cpu.max 150000 100000` observed |

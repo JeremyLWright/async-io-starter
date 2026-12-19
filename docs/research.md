@@ -118,7 +118,7 @@ Teaching reactor adds a *generation token* per fd slot to defeat close + fd-numb
 
 ### Performance layer (Ch10)
 
-Four costs → techniques → where the cost moves [INF from SRC]: allocation (`ValueTask` + pooled source; the box; pooled op objects; token discipline); syscall (try-first avoids `epoll_ctl` and a wake; one ET registration; larger reads; `strace -c`); thread hop (inline vs dispatched; `INLINE_COMPLETIONS`; Kestrel `UnsafePreferInlineScheduling`; stall risk); copy/ownership (`ArrayPool`, `Memory<byte>`, Pipelines, POH; pooling ≠ copy reduction; completion APIs need stable buffers). Measurement separation: BDN `MemoryDiagnoser` (uninstrumented), `strace -c` (traced, slow), op-id/thread-id instrumentation (counts hops). BDN 0.15.8 runs on net10 musl/arm64 [RUN: `docs/verification/captures/Lab06.bdn.txt`, ShortRun job; `MemoryDiagnoser` `Allocated` agreed with the hand-rolled allocation counter].
+Four costs → techniques → where the cost moves [INF from SRC]: allocation (`ValueTask` + pooled source; the box; pooled op objects; token discipline); syscall (try-first avoids `epoll_ctl` and a wake; one ET registration; larger reads; `strace -c`); thread hop (inline vs dispatched; `INLINE_COMPLETIONS`; Kestrel `UnsafePreferInlineScheduling`; stall risk); copy/ownership (`ArrayPool`, `Memory<byte>`, Pipelines, POH; pooling ≠ copy reduction; completion APIs need stable buffers). Measurement separation: BDN `MemoryDiagnoser` (uninstrumented), `strace -c` (traced, slow), op-id/thread-id instrumentation (counts hops). BDN 0.15.8 runs on net10 musl/arm64 [RUN: `docs/verification/captures/Lab06.bdn.txt` (available in R11), ShortRun job; `MemoryDiagnoser` `Allocated` agreed with the hand-rolled allocation counter].
 
 ### Environment layer
 

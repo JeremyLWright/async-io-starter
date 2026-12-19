@@ -2,6 +2,12 @@
 
 Newest first. **Manual merge** entries are the only ones that can conflict with your lab work.
 
+## r1.2: pointers to unpublished files
+
+- Backtick references to files that are not in your release now say so: "(available in Rn)" for
+  content that ships later, "(not published)" for material that stays private. Docs only.
+- Manual merge: none.
+
 ## r1.1: all worksheets
 
 - Worksheets W04, W08 and W09 are published now alongside W00 and W01, so you can read ahead. They
