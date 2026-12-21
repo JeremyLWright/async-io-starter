@@ -1,178 +1,166 @@
-# Overview — What this course builds, why, and how to take it (~9 min) — D0 — LIVE ON CAMERA
+# Overview — What this course builds, why, and how to take it (~7.5 min) — D0 — LIVE ON CAMERA
 
-Diagram: **D0** (`docs/architecture.md`), with **D-env** on the environment slide. No terminal demo. **This is the only video with Jeremy on camera**: half-screen on the RIGHT (960×1080), visuals on the LEFT (960×1080); one section cuts to full-frame visuals with the voice continuing. Audio is the camera mic. Every number on screen is Ch00's north star replayed from `visuals/data/ch00.json`. Homework: none. Lab: none (Lab00 comes with R1). Release: R1 (`tools/project/releases.json`). Visuals: `visuals/src/overview/`, data from `visuals/data/overview.json`.
+Diagram: **D0** (`docs/architecture.md`). No terminal demo. **This is the only video with Jeremy on camera**: half-screen on the RIGHT (960×1080), visuals on the LEFT (960×1080); one section (releases) cuts to full-frame visuals with the voice continuing. Audio is the camera mic. Homework: none. Lab: none (Lab00 ships with R1). Release: R1 (`tools/project/releases.json`). Visuals: `visuals/src/overview/`; timing: `visuals/timing/overview.anchors.json`.
 
-Word budget ≈ 1,040 spoken words (130 words/min × 8 min). Evidence labels: [SRC] pinned source or reference (`docs/references.yaml`); [RUN] a capture under `docs/verification/captures/` (kernel `7.2.7-200.fc44.aarch64`, 8 vCPU, SDK 10.0.403 / runtime 10.0.14, `linux-musl-arm64`, `Seccomp: 2`); [INF] inference with its basis; [UNV] unverified. No new measurement is made for this video; every [RUN] figure is Ch00's (`docs/verification/Ch00.md`).
+**This script is the V2 take.** It is a cleaned transcript of the recorded take (`footage/overview.v2.mov`, published at https://youtu.be/Iw3Y0amXb-8), not a pre-written teleprompter script. The take departs from the V1 script (archived in git history before commit c361c38): no cold-open numbers at the start, no environment section, no outcomes section. The north-star numbers now land in the closing section only. Section times are the compose EDL's (frames ÷ 60); the take runs ≈146 spoken words/min (1,109 words in 7:36), faster than the course's ~130 target [RUN: `timing/overview.words.json`].
 
-**How to read this script.** Each section is tagged on its `Slide:` line:
-- **VERBATIM**: read from the teleprompter as written.
-- **POINTS**: talk from the bullets in your own words. The **must-say cue phrases** (table under the section) are the only fixed words: the visuals are retimed to them from the transcript (`make transcribe CH=overview`), so say each one, in this order, close to as written.
-- **SPLIT**: visual panel LEFT, camera RIGHT. **FULL**: full-frame visual, camera hidden, voice continues.
+Evidence labels: [SRC] pinned source or reference; [RUN] a capture; [INF] inference with its basis; [UNV] unverified. No new measurement is made for this video. Every number named on screen is Ch00's north star (`docs/verification/Ch00.md`): 10,000 operations, about 17 threads, 20,001 epoll registrations, 0 CPU ticks idle [RUN].
 
-**Numbers vary run to run; narrate what is on screen.** Thread count differs between runs (the capture shows 17; other runs showed 16–18, Ch00 caveat #1) [INF]. What must hold every run: far fewer threads than operations, every thread asleep, 0 CPU ticks while idle. Say "about seventeen" for threads.
+**Cue phrases.** The visuals are retimed to the phrases in each table (`make transcribe CH=overview`, then `make retime`). If a re-take changes a phrase, change the anchor in `timing/overview.anchors.json` and the table here together. **SPLIT**: visual panel LEFT, camera RIGHT. **FULL**: full-frame visual, camera hidden, voice continues.
 
-This video makes no claim that Ch00–Ch12 do not carry. If a chapter's script changes a figure quoted here, change it here too.
+**Content caveat.** The take says C# "invented" the async/await pattern. F# async workflows (F# 2.0, 2010) predate C# 5 (2012) [UNV: dates from memory; cite before the on-screen text relies on it]. The visuals avoid "invented"; if re-recording, say "popularised".
 
 ---
 
-## 0:00 — Cold open: who I am, and the north star
+## 0:00 — Title: what this video is
 
-Slide: [SPLIT · VERBATIM] Left panel: the Ch00 screen replayed: a field of 10,000 operations, then counters for threads, epoll registrations and CPU ticks stacked beneath. No D0 yet.
+Slide: [SPLIT] Title card, then "Overview", "Syllabus", "Day 1", then the plan, what you learn, milestones as each is named.
 
-**Narration.** I'm Jeremy, and I'm excited to bring you this course. It is the culmination of a lot of conversations, a lot of time with flame graphs trying to understand bottlenecks in production applications, and a lot of time reading IL to see why `ConfigureAwait(false)` is a thing.
+**Narration.** I am super excited to bring you this course. This is the Overview. We're going to go over what is effectively the syllabus. When I was teaching at university, this would be day one. We're going to go over the plan, what you can learn, and the big milestones of the course. And we're really going to dive in. I'm really excited about what this is going to bring, and I want to tell you a little about what motivated me to bring you this.
 
-Here is where it starts. Ten thousand TCP connections. One process. Every connection has a read outstanding, and not one of them has data. Count the threads: about seventeen. [RUN] Every one of them is asleep. Sample the CPU for three seconds: zero ticks. [RUN] Ask epoll what it holds: twenty thousand and one registrations. [RUN]
-
-So here is the question for the whole course. Ten thousand pending operations, about seventeen threads, all asleep. Where is each operation right now? That question is the course.
-
-| Cue phrase (say it) | Visual |
+| Cue phrase | Visual |
 |---|---|
-| "ten thousand TCP connections, one process" | op grid fills |
-| "not one of them has data" | grid dims and recovers |
-| "count the threads" / "every one of them is asleep" | thread counter, then asleep |
-| "sample the CPU" | CPU counter |
-| "ask epoll what it holds" | registrations counter |
-| "where is each operation right now" / "that question is the course" | question, then course line |
+| "i am super excited" | title |
+| "this is the overview" | Overview |
+| "effectively the syllabus" | Syllabus |
+| "this would be day one" | Day 1 |
+| "going to go over the plan" / "what you can learn" / "the big milestones of the course" | plan, learn, milestones |
 
-## 1:50 — Why I built this
+## 0:25 — Why I built this
 
-Slide: [SPLIT · POINTS] Left panel: a title card, "Layers", then three short keyword lines that appear as each point is made. Keywords only; no numbers, no claims beyond the talking points.
+Slide: [SPLIT] Industry strip (fintech, embedded, industrial control, aviation), then "unreasonably effective" over "the layers beneath you", then .NET async/await, other languages, Linux.
 
-**Talking points.**
-- My background: Principal Engineer. Fintech, startups, games; AI engineering; firmware, FPGA, hardware.
-- The pattern across all of it: at every layer of abstraction, you can be unreasonably effective if you understand the layers underneath you. Use a high-level language and still get exceptional performance, outcomes and insight.
-- The problem: tracing .NET from your application, through the runtime, through the C library, across the user–kernel boundary, down to the hardware is a monumental task if you study every layer independently.
-- The approach: one thin thread. Follow how `async` works and touch every layer on the path. Deep understanding without requiring comprehensive understanding.
-- The audience: first, my colleagues. We have had a year of deep discussions about .NET async; this is the package for them. Then anyone, free, who wants to dive in.
-- The gap: what I found on async was Windows and completion-port based. .NET is broadly deployed on Linux, and I did not find a Linux treatment. This course is Linux first.
+**Narration.** I've had a lot of experience over the years across a number of industries. I'm in fintech now, and I've been in embedded systems, industrial control, aviation. Across the board, one thing is always true: you can be unreasonably effective if you understand the abstractions, and the layers that are beneath you. When I think about asynchronicity in .NET, and how C# put the async/await pattern at the centre of how the rest of the ecosystem and modern languages think about async: let's study how it works, and let's study it in the context of Linux. Let me go through the big chunks of what we're going to look at in this course.
 
-| Cue phrase (say it) | Visual |
+| Cue phrase | Visual |
 |---|---|
-| "the layers you are standing on" | title "Layers" |
-| "unreasonably effective" | keyword 1: understand the layers beneath |
-| "one thin thread" | keyword 2: one thread through every layer |
-| "Linux first" | keyword 3: Linux |
+| "i have had a lot of experience" | title |
+| "im in fintech now" / "ive been in embedded systems" / "industrial control" / "aviation and" | industry strip, one per mention |
+| "unreasonably effective" | keyword |
+| "the layers that are beneath you" | layers |
+| "asynchronicity in net" / "async await pattern" / "modern languages think about async" | .NET, async/await, other languages |
+| "in the context of linux" | Linux |
 
-## 3:00 — The firmware instinct, and the misbelief
+## 1:22 — The path in: from C and embedded to the runtime
 
-Slide: [SPLIT · POINTS] Left panel: two columns, "top half" and "bottom half", with the ISR analogy; then the line "No thread is waiting." Keep it to words; the analogy is [INF], not a measured claim.
+Slide: [SPLIT] "C / embedded" → IL → managed language → VM/runtime → patterns.
 
-**Talking points.**
-- When I first met `async` and learned that the compiler rewrites your method into a state machine, I thought of top-half and bottom-half interrupt handlers: the small code that responds to a hardware event, then deferred work. The kernel follows the same split, and so on up the stack. [INF: analogy; the course shows where it holds and where it stops]
-- The misbelief I hear from colleagues: .NET still has a thread blocked somewhere, "efficiently", like green threads in Go, and `async` is a convenient abstraction so you do not manage the thread yourself.
-- The claim of the course: while the operation is pending, there is no thread waiting on it. The state lives in an object, the kernel holds the interest, and the hardware is what is actually asynchronous. Blocking is the abstraction. [INF; Ch00 puts numbers on it, Ch11 shows the failure mode]
-- Say it as a promise, not a lecture: by the end you can say "there is no thread" and show it.
+**Narration.** When I first met async in C#, I came from C and embedded systems. I started studying intermediate language, and how C# realised asynchronicity in an incredibly high-level, managed language while the performance opportunity was still present. I was deeply intrigued by how they achieved that, via the virtual machine, via the runtime. And when I started digging in, I started to see the patterns that exist in the runtime.
 
-| Cue phrase (say it) | Visual |
+| Cue phrase | Visual |
 |---|---|
-| "top half and bottom half" | two-column ISR analogy |
-| "there is no thread" | "No thread is waiting." |
+| "when i first met async in c" | title |
+| "i came from c and embedded" | C / embedded |
+| "intermediate language" / "a managed language" | IL, managed |
+| "via the virtual machine via the runtime" | VM, runtime |
+| "patterns that exist in the runtime" | patterns |
 
-## 4:00 — The map: nine layers
+## 1:59 — Top half and bottom half
 
-Slide: [SPLIT · POINTS] Left panel: D0 as a tall skeleton, bottom to top, one layer per beat; the three bands tinted; layer 5 ends lit. D0 is the stack, so it fits the 960×1080 panel.
+Slide: [SPLIT] Two columns, "top half" / "bottom half": the compiler's state machine next to kernel drivers; then Windows (completion port) against Linux (readiness) on the same D0 stack; then the ISR, Linux kernel and state machine rows; then immediate vs deferred work, and "suspend or not".
 
-**Talking points.**
-- The answer to the question is a map: D0, nine layers, device to your `async` method. Name each layer in one phrase.
-- One: the device, or a simulated one. Two: a kernel object with a wait queue (pipe, eventfd, socket). Three: epoll, the interest list and the ready list. Four: the reactor, the one `.NET Sockets` thread asleep in `epoll_pwait`. Five: the operation object: buffer, result, continuation, token. Six: the completion contract, `Task` and `IValueTaskSource`. Seven: continuation scheduling, the thread pool. Eight: the compiler's state machine. Nine: your `async` method.
-- Three bands: hardware, kernel, user space. Solid arrows are calls. Dashed arrows are wakeups. A double border marks state that outlives a call.
-- The answer: layer five. Ten thousand operations are ten thousand heap objects, and no thread holds any of them [SRC Ch00 evidence index]. Every chapter lights one box, shows what it stores, and says who may touch it.
-- The invariant behind all nine: pending state lives in objects, not on stacks.
+**Narration.** The top half and the bottom half of the state machines that the Roslyn compiler builds for you is very much akin to the top half and the bottom half of kernel drivers in the Linux kernel. When I went looking for resources in this world (how does async work, how does it work across the runtime and across the user-space/kernel-space boundary) the documentation was all Windows-based. Windows is completion-port I/O style. Linux is readiness I/O style. We'll dive into later chapters on what the difference between those two means.
 
-| Cue phrase (say it) | Visual |
+That top half / bottom half idea is a core hardware idea. You see it in interrupt service routines. You see it in the Linux kernel. And you see it in the state machine the C# compiler builds, which gives you the top half and the bottom half: the immediate work, and the deferred work. You may not suspend every single time you call an asynchronous method in C#, and you may. That difference is what you'll understand: what the top half and bottom half of the state machine are, and how we realise them in C#. Let's step into how the course works.
+
+| Cue phrase | Visual |
 |---|---|
-| "the answer is a map" | skeleton |
-| "one, the device" … "nine, your async method" | layers 1 to 9 light in order |
-| "three bands" | bands tint |
-| "solid arrows are calls" | legend |
-| "the answer to the question" | layer 5 lit |
-| "the invariant behind all nine" | invariant line |
+| "the top half and the bottom half of the state machines" | title |
+| "very much akin to the top half" | kernel drivers |
+| "when i went to go look for resources" / "documentation talks were all windows based" | docs gap, Windows |
+| "completion port io style" / "readiness io style" | completion vs readiness |
+| "this core hardware idea" / "interrupt service routines" / "you see it in the linux kernel" / "state machine of the c runtime" | ISR, kernel, state machine rows |
+| "the immediate work and the deferred work" | immediate / deferred |
+| "you may not suspend every single time" / "and that difference" | suspend or not |
 
-## 5:50 — How the course works
+## 3:27 — How the course works
 
-Slide: [SPLIT · POINTS] Left panel: a terminal prompt typing `podman compose run --rm dev bash`; then the four evidence tags SRC, RUN, INF, UNV; then three tiles: video, lab or worksheet, solution.
+Slide: [SPLIT] Terminal icon, "Linux", then the four evidence tags SRC / RUN / INF / UNV, then "no number comes from a blog".
 
-**Talking points.**
-- Every video is live-coded in a terminal on a real Linux, except this one. I type, it runs, the output is the evidence.
-- Every non-obvious claim has a label: SRC pinned source, RUN a capture in the repo, INF inference with its basis, UNV unverified. No number comes from a blog.
-- Behind each video: a lab (starter project, failing tests until you build the layer) or a worksheet (run commands, write down what they print). Each lab ships a solution.
-- Linux first. Windows appears only as contrast, where it explains why Linux differs.
+**Narration.** Every chapter is live-coded. There is a real Linux implementation. And every claim across the entire course is tagged with four flags: source (pinned sources), run (a capture), inf (inference: something we have a basis for), and unverified. No number comes from a blog. This is very important.
 
-| Cue phrase (say it) | Visual |
+| Cue phrase | Visual |
 |---|---|
-| "live coded in a terminal" | terminal prompt |
-| "every non-obvious claim has a label" | four tags |
-| "no number comes from a blog" | tag emphasis |
-| "behind each video sits a lab or a worksheet" | three tiles |
+| "every chapter is live coded" | terminal |
+| "a real linux implementation" | Linux |
+| "tagged with four flags" | tag row |
+| "so source pinned" / "run a capture and repo" / "inference something that we have a basis for" / "and unverified" | SRC, RUN, INF, UNV |
+| "no number comes from a blog" | rule |
 
-## 6:35 — Twelve releases
+## 3:54 — One thread through every layer
 
-Slide: [FULL · POINTS] Full-frame: twelve release cards, R1 to R12, each with its chapters, labs and worksheets (`tools/project/releases.json`); each card lights as it is named. Camera hidden; voice continues.
+Slide: [SPLIT] D0 drawn layer by layer, bottom (hardware) up, with the thread line traced through each band; ends on the goal.
 
-**Talking points.**
-- Twelve releases; each is a chapter or two with its lab. Say the headline of each, not the full contents; the cards carry the detail.
-- R1: this overview, the Glossary, Ch00, Ch01a, Ch01b, Lab00, W00 and W01. R2: syscall boundary. R3: simulated device and a toy poller. R4: what `await` compiles to. R5: real epoll. R6: the reactor. R7: readiness to completion. R8: `ValueTask` and `IValueTaskSource`. R9: the `MiniTask` builder. R10: how .NET 10 does it on Linux. R11: making the path cheap. R12: diagnosis and the capstone.
-- By R6 you have a reactor. By R9 you have your own builder for `async` methods. Every release adds code that runs.
+**Narration.** I want to teach these ideas from first principles so you can trace every thread up through the entire stack. This is one of the challenges of studying this kind of architecture. You try to understand the high-level language, and the ecosystem it makes available to you. It then exposes the runtime: you have to understand how the runtime and its intermediate language work. You dive into the user-space layer like libc, and across the kernel boundary, and now you're in the kernel. And now you're in the hardware, and how the hardware's asynchronous behaviour realises those things to the kernel, that realises them to user space, to the runtime, and up to your application. Trying to understand all of those layers independently is an insurmountable task. But it is realisable if we have a goal. Our goal is to understand how asynchronicity works in C# applications, and then we use that thread and that motivation to defer what we need to learn in order to understand comprehensively.
 
-| Cue phrase (say it) | Visual |
+| Cue phrase | Visual |
 |---|---|
-| "the course ships in twelve releases" | cards appear |
-| "R one is where we start" … "R twelve is diagnosis and the capstone" | each card lights |
-| "by R six you have a reactor" / "by R nine you have your own builder" | highlight spans |
+| "i want to teach these ideas from first principles" | map |
+| "trace every thread up through the entire layer" | thread line |
+| "you try and understand the high level language" / "you have to understand how the runtime" / "user space layer like libc" / "across the kernel boundary" / "then youre in the kernel" / "now youre in the hardware" | bands light in spoken order |
+| "that realizes those things to the kernel" | thread climbs back up |
+| "insurmountable task" / "if we have a goal" / "that thread and that motivation" | hard, goal, thread |
 
-## 7:20 — Where it runs
+## 5:09 — Twelve releases
 
-Slide: [SPLIT · POINTS] Left panel: D-env as four nested boxes: Apple silicon, Podman machine, Alpine and musl, .NET 10 with its runtime identifier.
+Slide: [FULL] Full-frame release roadmap R1–R12; R6 and R9 highlighted; D0 filling in by R12. Camera hidden; the voice continues into the next section.
 
-**Talking points.**
-- Everything runs natively: Apple silicon; a Podman machine (Linux VM, kernel 7.2.7 [RUN]); a container on Alpine 3.24 and musl 1.2.6 [RUN]; .NET 10: SDK 10.0.403, runtime 10.0.14, `linux-musl-arm64` [RUN].
-- Arm64 end to end. No emulation, no amd64 image, no glibc comparison. One compose file gives you the shell; Lab00 asserts every one of those facts before Ch00.
-- The code runs on the Podman VM's kernel (7.2.7). The kernel source we read and cite is a different tree: Linux v6.12, pinned so every path and line number can be checked. The mechanisms we teach are the same in both [INF]. dotnet/runtime is pinned at v10.0.14 [SRC].
+**Narration.** There are twelve releases. Each of these builds up the system from hardware all the way up into the runtime. By R6 you'll have a reactor: the kernel idea of what asynchronicity is, at the runtime level. By R9 you'll have a builder of asynchronous methods; you'll understand the state machine the Roslyn compiler builds for you. Every single release has code that runs with it. By chapter twelve you will have built every single box on D0, from the read all the way up, including the reactor, and you'll
 
-| Cue phrase (say it) | Visual |
+| Cue phrase | Visual |
 |---|---|
-| "everything runs natively" | Apple silicon box |
-| "inside it, a Podman machine" | Podman box |
-| "inside that, a container on Alpine" | Alpine box |
-| "inside that, .NET 10" | .NET box |
-| "arm64 end to end" / "no emulation" | arm64, no-emulation tags |
-| "one compose file gives you the shell" | compose line |
-| "when we quote source, it is pinned" | pins |
+| "there are twelve releases" | R1–R12 |
+| "by r6 youll have a reactor" | R6 |
+| "by r9 youll have a builder" | R9 |
+| "release has code that runs with it" | code marker |
+| "by chapter twelve you will have built" | D0 complete |
 
-## 7:50 — Where you end up
+Release contents are `tools/project/releases.json` [SRC]; R6 = Ch06 (Reactor, Lab04 M1), R9 = Ch08 (MiniTask builder, Lab05 M2).
 
-Slide: [SPLIT · POINTS] Left panel: three tiles, BUILD (a reactor for 10,000 pending reads, Lab04), EXPLAIN (the numbers on the opening screen), DIAGNOSE (starvation versus saturation, Lab07). The opening counters return.
+## 5:44 — Where you end up: diagnose
 
-**Talking points.**
-- Build: by Ch12 you have built every box on D0, from `read(2)` up, including a reactor that serves ten thousand pending reads on one thread [INF: Lab04 acceptance, `docs/syllabus.md` §2.1].
-- Explain: every number on the opening screen. Why about seventeen threads, not ten thousand. What twenty thousand and one registrations are. Why zero ticks.
-- Diagnose: a service slows down and a queue grows. If the workers in front of it are asleep, that is starvation. If they are running, that is saturation. Name the failing component and prove it with `ps -T`, `dotnet counters`, `dotnet stack` and a dump [SRC `docs/syllabus.md` §2.2, Ch11 and Ch12].
+Slide: [SPLIT] "Diagnose": slow → queues grow → workers asleep (starvation) vs workers running and full (saturation) → tools.
 
-| Cue phrase (say it) | Visual |
+**Narration.** …be able to diagnose when these systems go wrong. When things slow down, when queues start to grow, when workers fall asleep, that's starvation. When they're running and you're completely full, that's saturation. And you'll understand the tools, from Linux or from .NET, to realise and diagnose these systems. Lastly: how to take this course.
+
+| Cue phrase | Visual |
 |---|---|
-| "by Ch12 you will have built every box" | BUILD tile |
-| "you will explain every number" | EXPLAIN tile, counters return |
-| "and you will diagnose" | DIAGNOSE tile |
-| "if the workers in front of it are asleep" / "if they are running" | starvation / saturation |
+| "be able to diagnose when these systems go wrong" | title |
+| "when things slow down" / "when queues start to grow" | slow, queue |
+| "when workers fall asleep" | starvation |
+| "completely full" | saturation |
+| "understand the tools" | tools |
 
-## 8:40 — How to take it, and the close
+Starvation = queue in front of asleep workers; saturation = queue in front of running workers (`docs/vocabulary.md`) [SRC].
 
-Slide: [SPLIT · VERBATIM] Left panel: a loop: WATCH → DO → CHECK → next video. Then the closing line.
+## 6:09 — How to take it
 
-**Narration.** Here is how I would take it. Watch the video with a terminal open. Then do the work before the next video: the worksheet, or the lab. The tests fail. You build the layer. They pass. Then check against the solution, and read the difference. A difference is either something to learn from, or another valid solution.
+Slide: [SPLIT] Two terminals side by side (video + lightweight local model as search/Q&A/syntax check); then the do-the-work loop: tests fail → build the layer → pass → check against a solution → read the difference.
 
-If you want the vocabulary first, the Glossary is three minutes and skippable. Otherwise go straight to Ch00.
+**Narration.** Here's how I would take it. Watch the video with a terminal open. I'd have a second terminal with a lightweight, local model (Haiku-class): something you use like a search engine, question-and-answer, syntax check. But I encourage you to write this code yourself, because that slowness, that deliberateness, that focused intent of thinking through the process is what's going to make these ideas permanent, and help you understand the abstractions, to bring you that unreasonable effectiveness. Then go do the work after the video: the worksheet or the lab. The tests fail. You build the layer. They pass. Check against a solution, and read the difference. The difference is either something to learn from, or another valid solution. Move accordingly.
 
-**What we built:** nothing yet. We have a question, a map of nine layers, and twelve releases to fill it in. Next: Ch00, where we put those ten thousand operations under the microscope.
-
-| Cue phrase (say it) | Visual |
+| Cue phrase | Visual |
 |---|---|
-| "watch the video with a terminal open" | WATCH |
-| "then do the work" / "the tests fail" / "they pass" | DO |
-| "then check against the solution" | CHECK |
-| "something to learn from" | emphasis |
-| "what we built: nothing yet" | closing line |
-| "next, Ch00" | next-video card |
+| "heres how i would take it" | title |
+| "watch the video with a terminal open" / "a second terminal" | terminals |
+| "a lightweight model a local model" / "search engine question answer syntax check" | model role |
+| "write this code yourself" / "that slowness that deliberateness" | write it yourself |
+| "then go do the work after the video" / "the tests fail" / "you build the layer they pass" / "check against a solution" / "read the difference" | loop |
+
+## 7:05 — Close: where is the thread
+
+Slide: [SPLIT] Glossary card ("3 min, skippable" → Ch00); then "Where are we right now?"; "built nothing yet"; "one question"; nine layers × twelve releases; the Ch00 field of 10,000 operations with the four counters; the question again.
+
+**Narration.** And if you want the vocabulary first, the glossary is a three-minute video, and it's skippable. Otherwise go straight to Chapter 0. So, where are we right now? We've built nothing yet. We have one question. We map nine layers across twelve releases. Chapter 0 is where those ten thousand operations are, and where is the thread. Let's dive in.
+
+| Cue phrase | Visual |
+|---|---|
+| "if you want the vocabulary first" / "its skippable" | glossary card |
+| "so where are we right now" / "weve built nothing yet" | status |
+| "we have one question" | question |
+| "we map nine layers across twelve releases" | grid |
+| "chapter zero is where those ten thousand operations" | Ch00 counters: 10,000 operations, about 17 threads, 20,001 registrations, 0 CPU ticks [RUN] |
+| "and where is the thread" | question, Ch00 line |
 
 ---
 
@@ -182,7 +170,7 @@ If you want the vocabulary first, the Glossary is three minutes and skippable. O
 |---|---|
 | **Invariant** | Pending state lives in objects, not on stacks (D0, all nine layers). |
 | **Failure mode** | A thread per pending operation; thread count, not CPU, becomes the limit (Ch11). |
-| **Who is running?** | Not asked here; Ch00 answers it. Per operation: **not needed**. |
+| **Who is running?** | Not asked here; Ch00 answers it. |
 | **Numbers to remember** | 10,000 operations · about 17 threads · 20,001 epoll registrations · 0 CPU ticks idle [RUN]. |
 | **Format** | The only on-camera video (split screen). Others: live-coded video → worksheet or lab → solution check. Linux first. |
 | **Releases** | R1–R12; R1 = Overview, Glossary, Ch00, Ch01a/b, Lab00, W00, W01. |
@@ -192,13 +180,12 @@ If you want the vocabulary first, the Glossary is three minutes and skippable. O
 
 | Claim | Label | Where |
 |---|---|---|
-| About 17 threads, all asleep; 0 CPU ticks over 3 s; 20,001 registrations; 10,000 connections | [RUN] | `Ch00.northstar.txt` (`visuals/data/ch00.json`) |
-| Nine layers, band colours, solid = call, dashed = wakeup, double border = state | [SRC] | `docs/architecture.md` D0 |
-| Operations are heap objects, not threads | [SRC] | Ch00 evidence index (`Socket.Tasks.cs:1243-1261`; `AsyncTaskMethodBuilderT.cs:153-`) |
-| Twelve releases and their chapters, labs, worksheets | [SRC] | `tools/project/releases.json` |
-| Lab04: reactor serving 10,000 pending reads on one thread | [INF] | `docs/syllabus.md` §2.1 (Lab04 acceptance) |
-| Starvation = queue in front of asleep workers; saturation = in front of running workers | [SRC] | `docs/vocabulary.md`; `docs/syllabus.md` §2.2 (Ch11) |
-| Kernel 7.2.7, Alpine 3.24.4, musl 1.2.6, SDK 10.0.403, runtime 10.0.14, `linux-musl-arm64` | [RUN] | `docs/research.md` §1.0; `Lab00.run.txt` |
-| Source pins: Linux v6.12, dotnet/runtime v10.0.14 | [SRC] | `docs/research.md` §1.0 |
-| Lab00 asserts the environment | [RUN] | `docs/verification/Lab00.md` |
-| Jeremy's background, motivation, audience, top-half/bottom-half analogy, "no thread" claim | [INF] | Jeremy, stated in person (2026-12-17); the analogy and the claim are argued in Ch00, Ch04, Ch11 |
+| 10,000 connections, about 17 threads all asleep, 0 CPU ticks over 3 s, 20,001 registrations | [RUN] | `Ch00.northstar.txt` (`visuals/data/ch00.json`) |
+| Nine layers, band colours | [SRC] | `docs/architecture.md` D0 |
+| Twelve releases; R6 = Reactor, R9 = MiniTask builder | [SRC] | `tools/project/releases.json` |
+| Starvation vs saturation definitions | [SRC] | `docs/vocabulary.md`; `docs/syllabus.md` §2.2 (Ch11) |
+| Windows completion-port vs Linux readiness I/O | [INF] | Jeremy's claim on camera; argued in later chapters, cite there |
+| Roslyn builds a state machine with immediate and deferred work; may complete synchronously | [INF] | Jeremy's framing; the source evidence is in the Ch08 script |
+| Jeremy's background, motivation, audience, top-half/bottom-half analogy | [INF] | Jeremy, stated on camera (V2 take) |
+| C# "invented" async/await | [UNV] | F# async workflows predate C#; avoid the word on screen |
+| ≈146 words/min, 1,109 words, 7:36 | [RUN] | `visuals/timing/overview.words.json`, `overview.json` |

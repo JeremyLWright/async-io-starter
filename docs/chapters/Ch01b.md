@@ -16,7 +16,7 @@ Slide: D0, layers 1 and 2 in full colour (`DEV`, `KO`), the rest dimmed (orienta
 
 Slide: D1 on screen with the stages already built lit; three questions along the bottom.
 
-**Narration.** Ch01a gave "blocked" and "wakeup" precise meanings: a task off the run queue with a `{flags, private, func}` entry on a wait queue, and a waker that calls `func` in its own context. We are still in D1, layers 1 and 2. Three questions remain. Where does the wakeup run when there is no NIC? What keeps a wakeup from being lost? And what does the alternative to sleeping cost? Then we map the whole picture onto Cleary's Windows chain.
+**Narration.** Ch01a gave "blocked" and "wakeup" precise meanings: a task off the run queue with a `{flags, private, func}` entry on a wait queue, and a waker that calls `func` in its own context. Three questions remain. The first two are the opener's: where does the wakeup run when there is no NIC, and what keeps it from being lost? The third: what does the alternative to sleeping cost? Then we map the whole picture onto Cleary's Windows chain.
 
 ## 1:02 — Loopback: the interrupt that is not there (1:35)
 
