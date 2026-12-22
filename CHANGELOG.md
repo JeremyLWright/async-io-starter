@@ -2,6 +2,12 @@
 
 Newest first. **Manual merge** entries are the only ones that can conflict with your lab work.
 
+## r1.4: Glossary script and term index
+
+- `docs/chapters/Glossary.md` matches the published video: https://youtu.be/0D0MHReaNQk
+- `docs/glossary-index.md` now covers the whole of `docs/vocabulary.md`. Docs only.
+- Manual merge: none.
+
 ## r1.3: Overview and Ch01b scripts
 
 - `docs/chapters/Overview.md` now matches the published video, and the opening of

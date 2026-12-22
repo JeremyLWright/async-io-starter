@@ -5,49 +5,59 @@ First-use times are a regex search over the chapter scripts [INF]; review each r
 
 | Term | D0 layer | First use | Insert file | Cheat sheet p. | Card line |
 |---|---|---|---|---|---|
-| Component | grammar | Ch00 5:00 (Who is running?) | `Ch00-5m00-component.mov` | 1 | A box in D0 with one responsibility. |
+| Orientation | grammar | Ch01a 8:47 (Real devices: DMA, IRQ, softirq, and what we built (2:15)) | `Ch01a-8m47-orientation.mov` | 1 | Hardware is at the bottom; above and below follow the stack. |
+| Component | grammar | Ch00 5:20 (Who is running?) | `Ch00-5m20-component.mov` | 1 | A box in D0 with one responsibility. |
 | Boundary / contract | grammar | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-boundary-contract.mov` | 1 | What crosses between two boxes, and what each side may assume. |
-| State / owner | grammar | Ch07b 7:00 (Pooling against the reactor (2.5 min)) | `Ch07b-7m00-state-owner.mov` | 1 | Where pending data lives, and who may mutate or free it. |
+| State / owner | grammar | Ch03 4:30 (The toy poller: a userspace wait queue plus a loop (3 min)) | `Ch03-4m30-state-owner.mov` | 1 | Where pending data lives, and who may mutate or free it. |
 | Execution context (course sense) | grammar | Ch04 7:30 (The box: where the method lives while nothing runs (2.5 min)) | `Ch04-7m30-execution-context-course-sense.mov` | 1 | Which thread, if any, runs this piece of work. |
-| Invariant | grammar | Ch00 4:00 (What an operation *is*) | `Ch00-4m00-invariant.mov` | 1 | A rule a component relies on. Violate it and you get the failure mode. |
-| fd | 2 | Ch00 0:00 (Cold open (no slide)) | `Ch00-0m00-fd.mov` | 2 | Per-process index to an open file description. The number is reused after close. |
+| Invariant | grammar | Ch00 4:20 (What an operation *is*) | `Ch00-4m20-invariant.mov` | 1 | A rule a component relies on. Violate it and you get the failure mode. |
+| fd | 2 | Ch00 0:22 (Cold open (no slide)) | `Ch00-0m22-fd.mov` | 2 | Per-process index to an open file description. The number is reused after close. |
 | Blocking / non-blocking | 2 | Ch02 1:00 (North star: two readers, one pipe (3 min)) | `Ch02-1m00-blocking-non-blocking.mov` | 2 | Whether the syscall sleeps or returns EAGAIN. |
-| EAGAIN | 2 | Ch00 7:15 (Environment slide and where this goes) | `Ch00-7m15-eagain.mov` | 2 | "Would have slept." |
-| Wait queue | 2 | Ch00 1:30 (Where we are in D0) | `Ch00-1m30-wait-queue.mov` | 2 | Kernel list of {task, callback} entries on an object. One entry is one continuation. |
-| Blocked / asleep | 2 | Ch00 2:30 (The thesis, with scope) | `Ch00-2m30-blocked-asleep.mov` | 2 | Thread state S/D. Not consuming CPU. |
-| Interrupt (hardirq) / softirq | 1 | Ch01 0:00 (Where are we in D-stack (0:45)) | `Ch01-0m00-interrupt-hardirq-softirq.mov` | 2 | Device signal and its deferred processing. Neither is a process. |
-| Readiness | 3 | Ch00 2:30 (The thesis, with scope) | `Ch00-2m30-readiness.mov` | 3 | An attempt would not block now. |
-| Interest list / ready list | 3 | Ch00 1:30 (Where we are in D0) | `Ch00-1m30-interest-list-ready-list.mov` | 3 | epoll's registrations, and its pending notifications. |
+| EAGAIN | 2 | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-eagain.mov` | 2 | "Would have slept." |
+| Wait queue | 2 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-wait-queue.mov` | 2 | Kernel list of {task, callback} entries on an object. One entry is one continuation. |
+| Blocked / asleep | 2 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-blocked-asleep.mov` | 2 | Thread state S/D. Not consuming CPU. |
+| Interrupt (hardirq) / softirq | 1 | Ch01a 0:22 (Where are we in D1 (1:30)) | `Ch01a-0m22-interrupt-hardirq-softirq.mov` | 2 | Device signal and its deferred processing. Neither is a process. |
+| Readiness | 3 | Ch00 0:22 (Cold open (no slide)) | `Ch00-0m22-readiness.mov` | 3 | An attempt would not block now. |
+| Interest list / ready list | 3 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-interest-list-ready-list.mov` | 3 | epoll's registrations, and its pending notifications. |
 | Level-triggered (LT) / edge-triggered (ET) / ONESHOT | 3 | Ch05 0:00 (Where we are in the stack (1 min)) | `Ch05-0m00-level-triggered-lt-edge-triggered-et-oneshot.mov` | 3 | Re-report while ready / once per transition / disarm after one report. |
 | Drain | 3 | Ch02 10:00 (Partial writes, capacity, page size (2 min)) | `Ch02-10m00-drain.mov` | 3 | Read until EAGAIN. Mandatory under ET. |
-| Reactor | 4 | Ch00 1:30 (Where we are in D0) | `Ch00-1m30-reactor.mov` | 3 | The loop that waits for readiness and performs the I/O. |
-| Operation object | 5 | Ch00 1:30 (Where we are in D0) | `Ch00-1m30-operation-object.mov` | 4 | The record of one pending I/O. Data, not a thread. |
-| Pending queue | 5 | Ch07b 7:00 (Pooling against the reactor (2.5 min)) | `Ch07b-7m00-pending-queue.mov` | 4 | Per-fd, per-direction list of operation objects in the reactor. |
-| Try-first | 4 | Ch00 7:15 (Environment slide and where this goes) | `Ch00-7m15-try-first.mov` | 4 | Attempt the syscall before registering interest. |
-| Register, then check | 3 | Ch01 11:00 (Failure mode: the lost wakeup (0:40)) | `Ch01-11m00-register-then-check.mov` | 4 | Install the continuation before re-testing the condition. |
-| Completion contract | 6 | Ch01 0:00 (Where are we in D-stack (0:45)) | `Ch01-0m00-completion-contract.mov` | 4 | A handle to a future outcome. Says nothing about threads. |
-| Continuation | 7 | Ch00 0:00 (Cold open (no slide)) | `Ch00-0m00-continuation.mov` | 4 | The callback to run when the operation completes. |
-| Inline vs dispatched continuation | 7 | Ch04 7:30 (The box: where the method lives while nothing runs (2.5 min)) | `Ch04-7m30-inline-vs-dispatched-continuation.mov` | 5 | Run on the completing thread, or queued to the pool. |
-| Token | 6 | Ch00 1:30 (Where we are in D0) | `Ch00-1m30-token.mov` | 5 | The lease id that makes a reused IValueTaskSource safe. |
-| Exactly-once completion | 6 | Ch04 11:30 (Failure modes (1.5 min)) | `Ch04-11m30-exactly-once-completion.mov` | 5 | SetResult / SetException / SetCanceled once per operation. |
-| Awaiter pattern | 8 | Ch03 10:30 (The failure mode: a lost wakeup (3.5 min)) | `Ch03-10m30-awaiter-pattern.mov` | 6 | GetAwaiter, IsCompleted, (Unsafe)OnCompleted, GetResult. |
-| State machine | 8 | Ch00 4:00 (What an operation *is*) | `Ch00-4m00-state-machine.mov` | 6 | Compiler-generated type holding the locals and the resume point. |
-| Builder | 8 | Ch04 4:00 (The state machine, Release (3.5 min)) | `Ch04-4m00-builder.mov` | 6 | The compiler's only dependency for an async method. |
-| Box | 8 | Ch00 1:30 (Where we are in D0) | `Ch00-1m30-box.mov` | 6 | The heap object created at the first incomplete await. |
-| Fast path / synchronous completion | 9 | Ch03 10:30 (The failure mode: a lost wakeup (3.5 min)) | `Ch03-10m30-fast-path-synchronous-completion.mov` | 6 | IsCompleted is true: no suspension, no box. |
-| .NET ExecutionContext / SynchronizationContext / TaskScheduler | 7 | Ch07a 0:30 (Who completes, who continues (3 min)) | `Ch07a-0m30-net-executioncontext-synchronizationcontext-taskscheduler.mov` | 6 | The three things captured around an await. Say which one you mean. |
-| ".NET Sockets" thread / SocketAsyncEngine | 4 | Ch00 0:00 (Cold open (no slide)) | `Ch00-0m00-net-sockets-thread-socketasyncengine.mov` | 7 | The runtime's reactor thread(s). |
-| SocketAsyncContext | 5 | Ch00 4:00 (What an operation *is*) | `Ch00-4m00-socketasynccontext.mov` | 7 | The runtime's per-socket pending queues. |
-| Thread pool worker / gate thread | 7 | Ch00 0:00 (Cold open (no slide)) | `Ch00-0m00-thread-pool-worker-gate-thread.mov` | 7 | .NET TP Worker and .NET TP Gate. |
-| Starvation | 7 | Ch11 0:30 (Starvation, saturation, stall (2 min)) | `Ch11-0m30-starvation.mov` | 7 | Pool queue grows while workers are blocked. Saturation: while they run. |
-| Sync-over-async | 9 | Ch00 6:30 (The failure mode) | `Ch00-6m30-sync-over-async.mov` | 7 | Blocking a worker on a Task. Occupies a worker per pending operation. |
-| Sampled thread stack | 7 | Ch11 0:30 (Starvation, saturation, stall (2 min)) | `Ch11-0m30-sampled-thread-stack.mov` | 7 | What dotnet-stack and dotnet-trace show. A heap walk is what dumpasync does. |
-| Engine / worker / inline | 4 | Ch06 13:00 (What .NET chose, and the other model (1.5 min)) | `Ch06-13m00-engine-worker-inline.mov` | 8 | Engine waits. Worker performs the syscall and runs the continuation inline. |
-| Counter names | 7 | Ch11 0:30 (Starvation, saturation, stall (2 min)) | `Ch11-0m30-counter-names.mov` | 8 | Say the .NET 10 names, e.g. dotnet.thread_pool.queue.length. |
-| Owner / consumer / lease | 5 | Ch07b 7:00 (Pooling against the reactor (2.5 min)) | `Ch07b-7m00-owner-consumer-lease.mov` | 9 | Who frees, who may touch now, for how long. |
-| Pin | 5 | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-pin.mov` | 9 | Prevent GC relocation: fixed for one syscall, Memory.Pin() across a completion. |
-| Partial read/write | 2 | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-partial-read-write.mov` | 9 | Fewer bytes than requested. Always normal. |
-| Native | env | Ch00 7:15 (Environment slide and where this goes) | `Ch00-7m15-native.mov` | 10 | uname -m is aarch64, RID linux-musl-arm64. Never amd64 under emulation. |
-| Default profile | env | Ch00 7:15 (Environment slide and where this goes) | `Ch00-7m15-default-profile.mov` | 10 | Podman's seccomp profile, applied automatically: Seccomp: 2. |
-| Site vs iteration | 8 | Ch04 4:00 (The state machine, Release (3.5 min)) | `Ch04-4m00-site-vs-iteration.mov` | 10 | An await site is textual. One site in a loop is one state. |
-| [SRC] | evidence | Ch01 2:45 (What "blocked" is (3:15)) | `Ch01-2m45-src.mov` | 11 | [SRC] source · [RUN] executed · [INF] synthesis · [UNV] not verified. |
+| Reactor | 4 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-reactor.mov` | 3 | The loop that waits for readiness and performs the I/O. |
+| Page cache | 2 | not in a chapter yet | — | 4 | Kernel memory holding file pages. A hit needs no device I/O. |
+| Page fault (major / minor) | 2 | not in a chapter yet | — | 4 | Access to a non-resident page. A major fault sleeps the thread. |
+| Prefetch hint | 2 | not in a chapter yet | — | 4 | Start the read now and do not wait. A hint, not a completion. |
+| Worker-backed file I/O | 7 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-worker-backed-file-i-o.mov` | 4 | A blocking pread on a pool worker, one per in-flight read. |
+| IRP (I/O Request Packet) | 2 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-irp-i-o-request-packet.mov` | 4 | Windows: one pending request in the driver stack. No single Linux counterpart. |
+| ISR (Interrupt Service Routine) | 1 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-isr-interrupt-service-routine.mov` | 4 | Windows: runs on a device interrupt. Linux: the hardirq handler. |
+| DPC (Deferred Procedure Call) | 1 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-dpc-deferred-procedure-call.mov` | 5 | Windows: deferred work after the ISR. Linux: softirq, approximately. |
+| APC (Asynchronous Procedure Call) | 7 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-apc-asynchronous-procedure-call.mov` | 5 | Windows: runs in one thread's context. Linux: task_work, loosely. |
+| IOCP (I/O completion port) | 3 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-iocp-i-o-completion-port.mov` | 5 | Windows: completion queue. epoll's ready list reports readiness instead. |
+| Operation object | 5 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-operation-object.mov` | 6 | The record of one pending I/O. Data, not a thread. |
+| Pending queue | 5 | Ch07b 7:00 (Pooling against the reactor (2.5 min)) | `Ch07b-7m00-pending-queue.mov` | 6 | Per-fd, per-direction list of operation objects in the reactor. |
+| Try-first | 4 | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-try-first.mov` | 6 | Attempt the syscall before registering interest. |
+| Register, then check | 3 | Ch01b 2:37 (Failure mode: the lost wakeup (1:35)) | `Ch01b-2m37-register-then-check.mov` | 6 | Install the continuation before re-testing the condition. |
+| Completion contract | 6 | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-completion-contract.mov` | 6 | A handle to a future outcome. Says nothing about threads. |
+| Continuation | 7 | Ch00 0:22 (Cold open (no slide)) | `Ch00-0m22-continuation.mov` | 6 | The callback to run when the operation completes. |
+| Inline vs dispatched continuation | 7 | Ch04 7:30 (The box: where the method lives while nothing runs (2.5 min)) | `Ch04-7m30-inline-vs-dispatched-continuation.mov` | 7 | Run on the completing thread, or queued to the pool. |
+| Token | 6 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-token.mov` | 7 | The lease id that makes a reused IValueTaskSource safe. |
+| Exactly-once completion | 6 | Ch04 11:30 (Failure modes (1.5 min)) | `Ch04-11m30-exactly-once-completion.mov` | 7 | SetResult / SetException / SetCanceled once per operation. |
+| Awaiter pattern | 8 | Ch03 10:30 (The failure mode: a lost wakeup (3.5 min)) | `Ch03-10m30-awaiter-pattern.mov` | 8 | GetAwaiter, IsCompleted, (Unsafe)OnCompleted, GetResult. |
+| State machine | 8 | Ch00 4:20 (What an operation *is*) | `Ch00-4m20-state-machine.mov` | 8 | Compiler-generated type holding the locals and the resume point. |
+| Builder | 8 | Ch04 4:00 (The state machine, Release (3.5 min)) | `Ch04-4m00-builder.mov` | 8 | The compiler's only dependency for an async method. |
+| Box | 8 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-box.mov` | 8 | The heap object created at the first incomplete await. |
+| Fast path / synchronous completion | 9 | Ch03 10:30 (The failure mode: a lost wakeup (3.5 min)) | `Ch03-10m30-fast-path-synchronous-completion.mov` | 8 | IsCompleted is true: no suspension, no box. |
+| .NET ExecutionContext / SynchronizationContext / TaskScheduler | 7 | Ch07a 0:30 (Who completes, who continues (3 min)) | `Ch07a-0m30-net-executioncontext-synchronizationcontext-taskscheduler.mov` | 8 | The three things captured around an await. Say which one you mean. |
+| ".NET Sockets" thread / SocketAsyncEngine | 4 | Ch00 0:22 (Cold open (no slide)) | `Ch00-0m22-net-sockets-thread-socketasyncengine.mov` | 9 | The runtime's reactor thread(s). |
+| SocketAsyncContext | 5 | Ch00 4:20 (What an operation *is*) | `Ch00-4m20-socketasynccontext.mov` | 9 | The runtime's per-socket pending queues. |
+| Thread pool worker / gate thread | 7 | Ch00 0:22 (Cold open (no slide)) | `Ch00-0m22-thread-pool-worker-gate-thread.mov` | 9 | .NET TP Worker and .NET TP Gate. |
+| Starvation | 7 | Ch11 0:30 (Starvation, saturation, stall (2 min)) | `Ch11-0m30-starvation.mov` | 9 | Pool queue grows while workers are blocked. Saturation: while they run. |
+| Sync-over-async | 9 | Ch00 6:50 (The failure mode) | `Ch00-6m50-sync-over-async.mov` | 9 | Blocking a worker on a Task. Occupies a worker per pending operation. |
+| Sampled thread stack | 7 | Ch11 0:30 (Starvation, saturation, stall (2 min)) | `Ch11-0m30-sampled-thread-stack.mov` | 9 | What dotnet-stack and dotnet-trace show. A heap walk is what dumpasync does. |
+| Engine / worker / inline | 4 | Ch06 13:00 (What .NET chose, and the other model (1.5 min)) | `Ch06-13m00-engine-worker-inline.mov` | 10 | Engine waits. Worker performs the syscall and runs the continuation inline. |
+| Counter names | 7 | Ch11 0:30 (Starvation, saturation, stall (2 min)) | `Ch11-0m30-counter-names.mov` | 10 | Say the .NET 10 names, e.g. dotnet.thread_pool.queue.length. |
+| Owner / consumer / lease | 5 | Ch07b 7:00 (Pooling against the reactor (2.5 min)) | `Ch07b-7m00-owner-consumer-lease.mov` | 11 | Who frees, who may touch now, for how long. |
+| Pin | 5 | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-pin.mov` | 11 | Prevent GC relocation: fixed for one syscall, Memory.Pin() across a completion. |
+| Partial read/write | 2 | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-partial-read-write.mov` | 11 | Fewer bytes than requested. Always normal. |
+| Native | env | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-native.mov` | 12 | uname -m is aarch64, RID linux-musl-arm64. Never amd64 under emulation. |
+| Default profile | env | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-default-profile.mov` | 12 | Podman's seccomp profile, applied automatically: Seccomp: 2. |
+| Site vs iteration | 8 | Ch04 4:00 (The state machine, Release (3.5 min)) | `Ch04-4m00-site-vs-iteration.mov` | 12 | An await site is textual. One site in a loop is one state. |
+| [SRC] | evidence | Ch01a 4:07 (What "blocked" is (2:40)) | `Ch01a-4m07-src.mov` | 13 | [SRC] source · [RUN] executed · [INF] synthesis · [UNV] not verified. |
