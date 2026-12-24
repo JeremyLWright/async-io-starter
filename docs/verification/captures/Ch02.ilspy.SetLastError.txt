@@ -1,0 +1,25 @@
+# Ch02 — what the LibraryImport generator emitted for SetLastError = true (Libc.read and Libc.fcntl)
+# date: 2026-11-10T00:37:00Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  musl: musl-1.2.6-r3
+# cmd: dotnet ilspycmd -t LinuxInterop.Libc .artifacts/bin/LinuxInterop/release/LinuxInterop.dll
+
+	public unsafe static nint read(int fd, byte* buf, nuint count)
+	{
+		Marshal.SetLastSystemError(0);
+		nint result = __PInvoke(fd, buf, count);
+		Marshal.SetLastPInvokeError(Marshal.GetLastSystemError());
+		return result;
+		[DllImport("libc", EntryPoint = "read", ExactSpelling = true)]
+		unsafe static extern nint __PInvoke(int __fd_native, byte* __buf_native, nuint __count_native);
+	}
+
+	public static int fcntl(int fd, int cmd, nint arg)
+	{
+		Marshal.SetLastSystemError(0);
+		int result = __PInvoke(fd, cmd, arg);
+		Marshal.SetLastPInvokeError(Marshal.GetLastSystemError());
+		return result;
+		[DllImport("libc", EntryPoint = "fcntl", ExactSpelling = true)]
+		static extern int __PInvoke(int __fd_native, int __cmd_native, nint __arg_native);
+	}
+
+## Libc.Errno => Marshal.GetLastPInvokeError() reads the value saved by the stub; it is per thread and overwritten by the next SetLastError P/Invoke

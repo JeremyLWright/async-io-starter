@@ -11,8 +11,14 @@
     <Project Path="Lab00-Environment/Probes/IlShape/IlShape.csproj" />
     <Project Path="Lab00-Environment/Probes/SocketThreads/SocketThreads.csproj" />
   </Folder>
+  <Folder Name="/Lab01-Syscalls/">
+    <Project Path="Lab01-Syscalls/Lab01/Lab01.csproj" />
+    <Project Path="Lab01-Syscalls/Lab01.Tests/Lab01.Tests.csproj" />
+  </Folder>
   <Folder Name="/demos/">
     <Project Path="demos/Ch00-NorthStar/NorthStar/NorthStar.csproj" />
     <Project Path="demos/Ch01-Sleeping/BlockedThread/BlockedThread.csproj" />
+    <Project Path="demos/Ch02-Syscalls/EagainLoop/EagainLoop.csproj" />
+    <Project Path="demos/Ch02-Syscalls/PartialWrite/PartialWrite.csproj" />
   </Folder>
 </Solution>

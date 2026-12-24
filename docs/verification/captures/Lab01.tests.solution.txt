@@ -1,0 +1,17 @@
+# Lab01 — tests against the REFERENCE SOLUTION (expected: all pass; exit code 0)
+# date: 2026-11-10T00:35:51Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: dotnet test solutions/Lab01/Lab01.Solution.Tests/Lab01.Solution.Tests.csproj -c Release --no-build --nologo -v n
+
+  Passed Lab01.Tests.SyscallIoTests.WriteAll_returns_one_call_when_everything_fits [4 ms]
+  Passed Lab01.Tests.SyscallIoTests.ReadExactly_throws_EndOfStream_when_the_writer_closes_early [1 ms]
+  Passed Lab01.Tests.SyscallIoTests.PageSize_matches_the_runtime_and_is_a_power_of_two [< 1 ms]
+  Passed Lab01.Tests.SyscallIoTests.MeasurePipeCapacity_equals_F_GETPIPE_SZ_and_is_whole_pages [< 1 ms]
+  Passed Lab01.Tests.SyscallIoTests.MeasurePipeCapacity_rejects_a_blocking_descriptor [< 1 ms]
+  Passed Lab01.Tests.SyscallIoTests.ReadExactly_assembles_partial_reads_from_a_blocking_pipe [61 ms]
+  Passed Lab01.Tests.SyscallIoTests.ReadExactly_without_a_wait_callback_throws_on_EAGAIN [< 1 ms]
+  Passed Lab01.Tests.SyscallIoTests.WriteAll_pushes_more_than_the_capacity_through_a_nonblocking_pipe [1 ms]
+  Passed Lab01.Tests.SyscallIoTests.WriteAll_without_a_wait_callback_throws_when_the_pipe_is_full [< 1 ms]
+  Passed Lab01.Tests.SyscallIoTests.ReadExactly_on_a_nonblocking_pipe_calls_waitForReadable_once_per_EAGAIN [< 1 ms]
+Total tests: 10
+ Total time: 0.3715 Seconds
+dotnet test exit code (solution) = 0

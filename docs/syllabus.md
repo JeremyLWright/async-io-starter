@@ -71,7 +71,7 @@ Script `docs/chapters/Glossary.md`; companion poster + cheat sheet (`visuals/out
 - **Lab:** W01 (with Ch01a).
 
 ### Ch02 — Syscall boundary, fds, blocking and non-blocking I/O, `EAGAIN` (16 min) — D2
-- **North star:** two C# programs reading a pipe: blocking (1 syscall, asleep) vs `O_NONBLOCK` spin (millions of `read` → `EAGAIN` untraced, tens of thousands under `strace -c` because tracing slows the loop [RUN]; 100 % of one core). "We need a third way."
+- **North star:** two C# programs reading a pipe: blocking (1 syscall, asleep) vs `O_NONBLOCK` spin (millions of `read` → `EAGAIN` untraced, tens of thousands under `strace -c` [RUN `Ch02.EagainLoop.strace.txt`], because tracing slows the loop [INF]; about 97 % of one core untraced [RUN `Ch02.EagainLoop.txt`]). "We need a third way."
 - **Question:** what crosses the boundary, and what does the kernel promise?
 - **Goal:** `[LibraryImport("libc", SetLastError = true)]` for `read`/`write`/`pipe2`; `nint`/`nuint`; partial transfers; `errno`; create fds non-blocking at creation (no variadic `fcntl` — `clr-abi.md:82-84`); **measure** pipe capacity (65536 B here) and page size (4096). Shared setup slide: arm64 syscall names (`epoll_pwait`, `pipe2`, `eventfd2`), musl resolves `libc.so` to itself.
 - **Key concept:** fd = index into the process's table → kernel object; `EAGAIN` = "I would have slept".

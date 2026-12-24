@@ -1,0 +1,13 @@
+# Ch02 demo 3 — Lab01 STARTER fds: the fd table and fdinfo flags
+# date: 2026-12-24T17:09:59Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403
+# cmd: dotnet .artifacts/bin/Lab01/release/Lab01.dll fds
+
+pid=2  O_NONBLOCK=04000 O_CLOEXEC=02000000 (octal, as fdinfo prints them)
+  fd 0 -> pipe:[105311]  [pos: 0 flags: 00 mnt_id: 18 ino: 105311]
+  fd 1 -> pipe:[105312]  [pos: 0 flags: 01 mnt_id: 18 ino: 105312]
+  fd 2 -> pipe:[105313]  [pos: 0 flags: 01 mnt_id: 18 ino: 105313]
+  fd 26 -> pipe:[104363]  [pos: 0 flags: 02000000 mnt_id: 18 ino: 104363]
+  fd 27 -> pipe:[104363]  [pos: 0 flags: 02000001 mnt_id: 18 ino: 104363]
+  fd 28 -> pipe:[104364]  [pos: 0 flags: 02004000 mnt_id: 18 ino: 104364]
+  fd 29 -> pipe:[104364]  [pos: 0 flags: 02004001 mnt_id: 18 ino: 104364]
+open fds now: 40

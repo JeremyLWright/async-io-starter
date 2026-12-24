@@ -1,0 +1,36 @@
+# Ch02 demo 1 — ps -T of the blocked reader (state S, wchan) vs the spinning reader (state R)
+# date: 2026-11-10T00:35:39Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: dotnet EagainLoop.dll <mode> 4000 & sleep 2; ps -T -o tid,comm,stat,wchan:24,pcpu -p $!
+
+## blocking
+blocking   pid=461 tid=461 fd 34 -> pipe:[480150]  [pos: 0 flags: 02000000 mnt_id: 18 ino: 480150]
+    TID COMMAND         STAT WCHAN                    %CPU
+    461 dotnet          Sl   anon_pipe_read            0.5
+    463 .NET SynchManag Sl   poll_schedule_timeout.co  0.0
+    464 .NET EventPipe  Sl   poll_schedule_timeout.co  0.0
+    465 .NET DebugPipe  Sl   wait_for_partner          0.0
+    466 .NET Debugger   Sl   futex_do_wait             0.0
+    467 .NET Finalizer  Sl   futex_do_wait             0.0
+    468 .NET Tiered Com Sl   futex_do_wait             0.0
+    469 .NET SigHandler Sl   anon_pipe_read            0.0
+    470 dotnet          Sl   futex_do_wait             0.0
+while waiting: reader state=S wchan=anon_pipe_read
+read() calls=1  EAGAIN=0  wall=4001 ms  cpu=1 ms  ≈ 0 % of one core
+exit=0
+
+## nonblocking
+O_NONBLOCK pid=472 tid=472 fd 34 -> pipe:[482013]  [pos: 0 flags: 02004000 mnt_id: 18 ino: 482013]
+    TID COMMAND         STAT WCHAN                    %CPU
+    472 dotnet          Rl   -                        96.5
+    474 .NET SynchManag Sl   poll_schedule_timeout.co  0.0
+    475 .NET EventPipe  Sl   poll_schedule_timeout.co  0.0
+    476 .NET DebugPipe  Sl   wait_for_partner          0.0
+    477 .NET Debugger   Sl   futex_do_wait             0.0
+    478 .NET Finalizer  Sl   futex_do_wait             0.0
+    479 .NET Tiered Com Sl   futex_do_wait             0.0
+    480 .NET SigHandler Sl   anon_pipe_read            0.0
+    481 dotnet          Sl   futex_do_wait             0.0
+while waiting: reader state=R wchan=0
+read() calls=24,203,556  EAGAIN=24,203,555  wall=4001 ms  cpu=3899 ms  ≈ 97 % of one core
+exit=0
+

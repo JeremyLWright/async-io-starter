@@ -1,0 +1,49 @@
+# Lab01 — blocking vs non-blocking experiment under strace -c -f -e trace=read (starter build; needs no TODO)
+# date: 2026-11-10T00:35:53Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: strace -c -f -e trace=read -- dotnet .artifacts/bin/Lab01/release/Lab01.dll blocking|nonblocking 2000
+
+## blocking
+strace: Process 1057 attached
+strace: Process 1058 attached
+strace: Process 1059 attached
+strace: Process 1060 attached
+strace: Process 1061 attached
+strace: Process 1062 attached
+strace: Process 1063 attached
+mode=blocking pid=1056 reader-tid=1056 fd 32 -> pipe:[483220]  [pos: 0 flags: 02000000 mnt_id: 18 ino: 483220]
+strace: Process 1064 attached
+reader state=S wchan=anon_pipe_read
+read calls=1 EAGAIN=0 wall=2018 ms cpu=4 ms (0 % of one core)
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.004710          74        63           read
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.004710          74        63           total
+exit=0
+
+## nonblocking
+strace: Process 1068 attached
+strace: Process 1069 attached
+strace: Process 1070 attached
+strace: Process 1071 attached
+strace: Process 1072 attached
+strace: Process 1073 attached
+strace: Process 1074 attached
+mode=O_NONBLOCK pid=1067 reader-tid=1067 fd 32 -> pipe:[489070]  [pos: 0 flags: 02004000 mnt_id: 18 ino: 489070]
+strace: Process 1075 attached
+reader state=t wchan=0
+read calls=19,439 EAGAIN=19,438 wall=2009 ms cpu=140 ms (7 % of one core)
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.062727           3     19503     19439 read
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.062727           3     19503     19439 total
+exit=0
+
+## for comparison, without strace
+mode=blocking pid=1076 reader-tid=1076 fd 32 -> pipe:[487123]  [pos: 0 flags: 02000000 mnt_id: 18 ino: 487123]
+reader state=S wchan=anon_pipe_read
+read calls=1 EAGAIN=0 wall=2004 ms cpu=4 ms (0 % of one core)
+mode=O_NONBLOCK pid=1085 reader-tid=1085 fd 32 -> pipe:[489093]  [pos: 0 flags: 02004000 mnt_id: 18 ino: 489093]
+reader state=R wchan=0
+read calls=11,953,903 EAGAIN=11,953,902 wall=2002 ms cpu=1952 ms (98 % of one core)

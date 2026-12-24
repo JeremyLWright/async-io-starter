@@ -1,0 +1,36 @@
+# Lab01 + Ch02 demos: restore (--use-lock-file) and build (Release), each csproj by path
+# date: 2026-11-10T00:35:21Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: dotnet restore <csproj> --use-lock-file; dotnet build <csproj> -c Release --no-restore
+
+== demos/Ch02-Syscalls/EagainLoop/EagainLoop.csproj
+Build succeeded.
+Time Elapsed 00:00:00.68
+exit=0
+== demos/Ch02-Syscalls/PartialWrite/PartialWrite.csproj
+Build succeeded.
+Time Elapsed 00:00:00.54
+exit=0
+== Lab01-Syscalls/Lab01/Lab01.csproj
+Build succeeded.
+Time Elapsed 00:00:00.55
+exit=0
+== Lab01-Syscalls/Lab01.Tests/Lab01.Tests.csproj
+Build succeeded.
+Time Elapsed 00:00:00.73
+exit=0
+== solutions/Lab01/Lab01.Solution/Lab01.Solution.csproj
+Build succeeded.
+Time Elapsed 00:00:00.60
+exit=0
+== solutions/Lab01/Lab01.Solution.Tests/Lab01.Solution.Tests.csproj
+Build succeeded.
+Time Elapsed 00:00:00.69
+exit=0
+
+== lock files present
+Lab01-Syscalls/Lab01.Tests/packages.lock.json
+Lab01-Syscalls/Lab01/packages.lock.json
+demos/Ch02-Syscalls/EagainLoop/packages.lock.json
+demos/Ch02-Syscalls/PartialWrite/packages.lock.json
+solutions/Lab01/Lab01.Solution.Tests/packages.lock.json
+solutions/Lab01/Lab01.Solution/packages.lock.json

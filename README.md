@@ -4,12 +4,13 @@ Labs, demos and reading for the video course *Async I/O from First Principles*: 
 architecture, from the device up to your `async` method, for senior .NET engineers on Apple Silicon Macs
 (native arm64 Linux in a Podman VM). Everything .NET runs inside the course container, never on the macOS host.
 
-**Published so far: R1.** The course ships in twelve releases; each release adds chapters, labs and
+**Published so far: R2.** The course ships in twelve releases; each release adds chapters, labs and
 worksheets to this repository.
 
 | Release | Chapters | Labs | Worksheets | Solutions and answer keys published |
 |---|---|---|---|---|
 | R1 | Overview, Glossary, Ch00, Ch01a, Ch01b | Lab00 | W00, W01, W04, W08, W09 | — |
+| R2 | Ch02 | Lab01 | — | W00 key, W01 key |
 
 ## 1. Fork this repo
 
@@ -49,7 +50,8 @@ podman compose run --rm dev dotnet test Lab01-Syscalls/Lab01.Tests/Lab01.Tests.c
 ```
 
 - Solutions are published **one release after the lab**, because later labs build on them. They appear in
-  `solutions/` when they are due. Worksheet answer keys are not published.
+  `solutions/` when they are due. Worksheet answer keys are published one release after the worksheet's
+  chapter, in `solutions/homework/`.
 - Evidence labels in the docs: `[SRC]` source at a pinned tag, `[RUN]` a capture in
   `docs/verification/captures/`, `[INF]` inference, `[UNV]` unverified. Pins: .NET SDK 10.0.403 / runtime
   10.0.14, Linux v6.12, Alpine 3.24.4, arm64 only.

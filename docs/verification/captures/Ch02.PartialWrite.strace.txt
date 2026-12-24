@@ -1,0 +1,25 @@
+# Ch02 demo 2 — strace lines for the pipe: pipe2 flags, write returning the partial count, EAGAIN, fcntl(F_GETPIPE_SZ/F_SETPIPE_SZ)
+# date: 2026-11-10T00:35:47Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: strace -f -qq -e trace=pipe2,fcntl,write,read -o <file> dotnet PartialWrite.dll; then grep the pipe fd
+
+pipe fds: rd=26 wr=27
+pipe2([3, 4], O_CLOEXEC)          = 0
+pipe2([12, 13], O_CLOEXEC)        = 0
+pipe2([12, 13], O_CLOEXEC)        = 0
+pipe2([14, 15], O_CLOEXEC)        = 0
+pipe2([18, 19], O_CLOEXEC)        = 0
+pipe2([26, 27], O_NONBLOCK|O_CLOEXEC) = 0
+fcntl(27, F_GETPIPE_SZ)           = 65536
+pipe2([33, 34], O_CLOEXEC)        = 0
+write(27, "…", 1048576) = 65536
+write(27, "…", 1048576) = -1 EAGAIN (Resource temporarily unavailable)
+read(26, "…", 1048576) = 65536
+read(26, 0xfffc04100090, 1048576) = -1 EAGAIN (Resource temporarily unavailable)
+fcntl(27, F_GETPIPE_SZ)           = 65536
+fcntl(27, F_SETPIPE_SZ, 1048576)  = 1048576
+write(27, "…", 1048576) = 1048576
+read(26, "…", 1048576) = 1048576
+read(26, 0xfffc04100090, 1048576) = -1 EAGAIN (Resource temporarily unavailable)
+
+## syscall names observed (arm64 has no pipe/epoll_wait/eventfd): pipe2 count
+7

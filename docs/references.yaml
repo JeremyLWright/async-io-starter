@@ -163,6 +163,16 @@ references:
   cited-in: [Ch08, research.md, syllabus.md]
   for: Task-like types and AsyncMethodBuilderAttribute (builder shape).
 
+- id: spec:aapcs64
+  type: report
+  title: Procedure Call Standard for the Arm 64-bit Architecture (AArch64)
+  author: [{literal: Arm Limited}]
+  version: "2026Q3"
+  URL: https://github.com/ARM-software/abi-aa/blob/2026Q3/aapcs64/aapcs64.rst
+  accessed: {date-parts: [[2026, 12, 24]]}
+  cited-in: [Ch02]
+  for: "Integer arguments go in the same registers whether named or variadic."
+
 # ── Pinned source trees (path:line citations resolve against these) ───────────────────────────────────
 
 - id: src:linux-6.12
@@ -222,7 +232,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man2/read.2.html
   accessed: {date-parts: [[2026, 11, 25]]}
-  cited-in: [Ch00, Ch01a, Ch01b, Ch11, Lab05, syllabus.md]
+  cited-in: [Ch00, Ch01a, Ch01b, Ch02, Ch11, Lab05, syllabus.md]
 
 - id: man:write.2
   type: webpage
@@ -230,7 +240,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man2/write.2.html
   accessed: {date-parts: [[2026, 11, 25]]}
-  cited-in: [Ch06]
+  cited-in: [Ch02, Ch06]
 
 - id: man:poll.2
   type: webpage
@@ -278,7 +288,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man7/pipe.7.html
   accessed: {date-parts: [[2026, 11, 25]]}
-  cited-in: [research.md, Ch01a, Ch01b]
+  cited-in: [research.md, Ch01a, Ch01b, Ch02]
   for: F_GETPIPE_SZ and pipe capacity; read(2) on an empty pipe blocks, and with O_NONBLOCK fails with EAGAIN.
 
 - id: man:socket.7
@@ -295,7 +305,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man5/proc_pid_fdinfo.5.html
   accessed: {date-parts: [[2026, 11, 25]]}
-  cited-in: [research.md]
+  cited-in: [research.md, Ch02]
   for: "The epoll tfd:/events: lines read from /proc/PID/fdinfo."
 
 - id: man:seccomp.2
@@ -305,6 +315,51 @@ references:
   URL: https://man7.org/linux/man-pages/man2/seccomp.2.html
   accessed: {date-parts: [[2026, 11, 25]]}
   cited-in: [research.md]
+
+- id: man:syscall.2
+  type: webpage
+  title: syscall(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/syscall.2.html
+  accessed: {date-parts: [[2026, 12, 24]]}
+  cited-in: [Ch02]
+  for: The arm64 instruction, syscall number register, argument and result registers.
+
+- id: man:errno.3
+  type: webpage
+  title: errno(3) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man3/errno.3.html
+  accessed: {date-parts: [[2026, 12, 24]]}
+  cited-in: [Ch02]
+  for: errno is per thread; EAGAIN and EWOULDBLOCK have the same value on Linux.
+
+- id: man:fcntl.2
+  type: webpage
+  title: fcntl(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/fcntl.2.html
+  accessed: {date-parts: [[2026, 12, 24]]}
+  cited-in: [Ch02]
+  for: F_GETPIPE_SZ and F_SETPIPE_SZ.
+
+- id: man:pipe.2
+  type: webpage
+  title: pipe(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/pipe.2.html
+  accessed: {date-parts: [[2026, 12, 24]]}
+  cited-in: [Ch02]
+  for: pipe2 flags; O_NONBLOCK on both new open file descriptions.
+
+- id: man:ptrace.2
+  type: webpage
+  title: ptrace(2) — Linux manual page
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man2/ptrace.2.html
+  accessed: {date-parts: [[2026, 12, 24]]}
+  cited-in: [Ch02]
+  for: Syscall-enter-stop and syscall-exit-stop, the cost of tracing.
 
 # ── Vendor documentation ──────────────────────────────────────────────────────────────────────────────
 
@@ -411,6 +466,16 @@ references:
   version: "6.1.4"
   cited-in: [research.md]
   for: libkrun provider.
+
+- id: doc:ms-pinvoke-source-generation
+  type: webpage
+  title: Source generation for platform invokes
+  author: [{literal: Microsoft}]
+  container-title: Microsoft Learn (.NET)
+  URL: https://learn.microsoft.com/en-us/dotnet/standard/native-interop/pinvoke-source-generation
+  accessed: {date-parts: [[2026, 12, 24]]}
+  cited-in: [Ch02]
+  for: LibraryImport generates the P/Invoke stub at compile time.
 
 # ── Tools ─────────────────────────────────────────────────────────────────────────────────────────────
 

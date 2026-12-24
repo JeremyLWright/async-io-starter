@@ -1,0 +1,15 @@
+# Ch02 demo 1 — EagainLoop: blocking vs O_NONBLOCK read of an empty pipe, writer wakes after 2000 ms
+# date: 2026-11-10T00:35:30Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: dotnet .artifacts/bin/EagainLoop/release/EagainLoop.dll blocking|nonblocking 2000
+
+## blocking
+blocking   pid=391 tid=391 fd 34 -> pipe:[482381]  [pos: 0 flags: 02000000 mnt_id: 18 ino: 482381]
+while waiting: reader state=S wchan=anon_pipe_read
+read() calls=1  EAGAIN=0  wall=2006 ms  cpu=3 ms  ≈ 0 % of one core
+exit=0
+
+## nonblocking
+O_NONBLOCK pid=400 tid=400 fd 34 -> pipe:[482400]  [pos: 0 flags: 02004000 mnt_id: 18 ino: 482400]
+while waiting: reader state=R wchan=0
+read() calls=11,385,883  EAGAIN=11,385,882  wall=2000 ms  cpu=1930 ms  ≈ 97 % of one core
+exit=0

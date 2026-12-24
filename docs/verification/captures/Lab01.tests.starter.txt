@@ -1,0 +1,23 @@
+# Lab01 — tests against the STARTER (expected: all 10 fail with NotImplementedException; dotnet test exit code 1)
+# date: 2026-11-10T00:37:21Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403
+# cmd: dotnet test Lab01-Syscalls/Lab01.Tests/Lab01.Tests.csproj -c Release --no-build --nologo
+
+Lab01.Tests.SyscallIoTests.MeasurePipeCapacity_equals_F_GETPIPE_SZ_and_is_whole_pages [FAIL]
+Lab01.Tests.SyscallIoTests.MeasurePipeCapacity_rejects_a_blocking_descriptor [FAIL]
+Lab01.Tests.SyscallIoTests.PageSize_matches_the_runtime_and_is_a_power_of_two [FAIL]
+Lab01.Tests.SyscallIoTests.ReadExactly_assembles_partial_reads_from_a_blocking_pipe [FAIL]
+Lab01.Tests.SyscallIoTests.ReadExactly_on_a_nonblocking_pipe_calls_waitForReadable_once_per_EAGAIN [FAIL]
+Lab01.Tests.SyscallIoTests.ReadExactly_throws_EndOfStream_when_the_writer_closes_early [FAIL]
+Lab01.Tests.SyscallIoTests.ReadExactly_without_a_wait_callback_throws_on_EAGAIN [FAIL]
+Lab01.Tests.SyscallIoTests.WriteAll_pushes_more_than_the_capacity_through_a_nonblocking_pipe [FAIL]
+Lab01.Tests.SyscallIoTests.WriteAll_returns_one_call_when_everything_fits [FAIL]
+Lab01.Tests.SyscallIoTests.WriteAll_without_a_wait_callback_throws_when_the_pipe_is_full [FAIL]
+
+## distinct exception messages
+System.NotImplementedException : Lab01: MeasurePipeCapacity
+System.NotImplementedException : Lab01: PageSize
+System.NotImplementedException : Lab01: ReadExactly
+System.NotImplementedException : Lab01: WriteAll
+
+Failed!  - Failed:    10, Passed:     0, Skipped:     0, Total:    10, Duration: 31 ms - Lab01.Tests.dll (net10.0)
+dotnet test exit code (starter) = 1

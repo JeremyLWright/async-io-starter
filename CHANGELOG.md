@@ -2,6 +2,17 @@
 
 Newest first. **Manual merge** entries are the only ones that can conflict with your lab work.
 
+## r2: Syscall boundary (Ch02, Lab01)
+
+- Ch02 script, verification note and captures.
+- Lab01 (syscalls, `O_NONBLOCK`, `EAGAIN`, partial I/O): starter and tests. The solution is published in r3.
+- Demos for Ch02: `EagainLoop` and `PartialWrite`.
+- Answer keys for worksheets W00 and W01.
+- Docs: seven new bibliography entries for Ch02, plus the Linux Device Drivers entry that the rendered
+  bibliography was missing. The Ch02 card in the syllabus now says the spinning reader uses about 97 % of
+  one core, not 100 %.
+- Manual merge: none.
+
 ## r1.4: Glossary script and term index
 
 - `docs/chapters/Glossary.md` matches the published video: https://youtu.be/0D0MHReaNQk

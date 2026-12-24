@@ -10,86 +10,102 @@ Every external work the course cites. Scripts and docs cite an entry by its key,
 
 \[2\] D. Kegel, “The C10K problem,” *kegel.com*, 1999. Accessed: Nov. 25, 2026. \[Online\]. Available: <http://www.kegel.com/c10k.html> — `@kegel1999c10k`
 
-\[3\] D. C. Schmidt, M. Stal, H. Rohnert, and F. Buschmann, *Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects*. Chichester, UK: Wiley, 2000. — `@schmidt2000posa2`
+\[3\] J. Corbet, A. Rubini, and G. Kroah-Hartman, *Linux Device Drivers, 3rd Edition*. O’Reilly Media, 2005. Accessed: Nov. 26, 2026. \[Online\]. Available: <https://static.lwn.net/images/pdf/LDD3/ch06.pdf> — `@corbet2005ldd3`
 
-\[4\] S. Toub, “Understanding the Whys, Whats, and Whens of ValueTask,” *Microsoft .NET Blog*, Microsoft, Nov. 07, 2018. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/understanding-the-whys-whats-and-whens-of-valuetask/> — `@toub2018valuetask`
+\[4\] D. C. Schmidt, M. Stal, H. Rohnert, and F. Buschmann, *Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects*. Chichester, UK: Wiley, 2000. — `@schmidt2000posa2`
 
-\[5\] S. Toub, “ConfigureAwait FAQ,” *Microsoft .NET Blog*, Microsoft, Dec. 12, 2019. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/configureawait-faq/> — `@toub2019configureawait`
+\[5\] S. Toub, “Understanding the Whys, Whats, and Whens of ValueTask,” *Microsoft .NET Blog*, Microsoft, Nov. 07, 2018. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/understanding-the-whys-whats-and-whens-of-valuetask/> — `@toub2018valuetask`
 
-\[6\] S. Toub, “How Async/Await Really Works in C#,” *Microsoft .NET Blog*, Microsoft, Mar. 16, 2023. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/how-async-await-really-works/> — `@toub2023async`
+\[6\] S. Toub, “ConfigureAwait FAQ,” *Microsoft .NET Blog*, Microsoft, Dec. 12, 2019. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/configureawait-faq/> — `@toub2019configureawait`
 
-\[7\] S. Toub, “Performance Improvements in .NET 9,” *Microsoft .NET Blog*, Microsoft, Sep. 12, 2024. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-9/> — `@toub2024perf9`
+\[7\] S. Toub, “How Async/Await Really Works in C#,” *Microsoft .NET Blog*, Microsoft, Mar. 16, 2023. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/how-async-await-really-works/> — `@toub2023async`
 
-\[8\] S. Toub, “Performance Improvements in .NET 10,” *Microsoft .NET Blog*, Microsoft, Sep. 10, 2025. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-10/> — `@toub2025perf10`
+\[8\] S. Toub, “Performance Improvements in .NET 9,” *Microsoft .NET Blog*, Microsoft, Sep. 12, 2024. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-9/> — `@toub2024perf9`
 
-\[9\] D. Fowler, *AspNetCoreDiagnosticScenarios*. GitHub. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://github.com/davidfowl/AspNetCoreDiagnosticScenarios> — `@fowler-diagscenarios`
+\[9\] S. Toub, “Performance Improvements in .NET 10,” *Microsoft .NET Blog*, Microsoft, Sep. 10, 2025. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-10/> — `@toub2025perf10`
+
+\[10\] D. Fowler, *AspNetCoreDiagnosticScenarios*. GitHub. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://github.com/davidfowl/AspNetCoreDiagnosticScenarios> — `@fowler-diagscenarios`
 
 ## Language specifications
 
-\[10\] Ecma International, *ECMA-334: C# Language Specification, 7th edition*, Dec. 2023. Available: <https://www.ecma-international.org/publications-and-standards/standards/ecma-334/> — `@spec:ecma334-7`
+\[11\] Ecma International, *ECMA-334: C# Language Specification, 7th edition*, Dec. 2023. Available: <https://www.ecma-international.org/publications-and-standards/standards/ecma-334/> — `@spec:ecma334-7`
 
-\[11\] .NET Foundation, “Async Task Types in C#,” dotnet/csharplang, proposals/csharp-7.0/task-types.md. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://github.com/dotnet/csharplang/blob/main/proposals/csharp-7.0/task-types.md> — `@spec:csharp-task-types`
+\[12\] .NET Foundation, “Async Task Types in C#,” dotnet/csharplang, proposals/csharp-7.0/task-types.md. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://github.com/dotnet/csharplang/blob/main/proposals/csharp-7.0/task-types.md> — `@spec:csharp-task-types`
+
+\[13\] Arm Limited, “Procedure Call Standard for the Arm 64-bit Architecture (AArch64).” Accessed: Dec. 24, 2026. \[Online\]. Available: <https://github.com/ARM-software/abi-aa/blob/2026Q3/aapcs64/aapcs64.rst> — `@spec:aapcs64`
 
 ## Pinned source trees
 
-\[12\] L. Torvalds *et al.*, *Linux kernel source, tag v6.12 (commit adc21867)*. Available: <https://github.com/torvalds/linux/tree/v6.12> — `@src:linux-6.12`
+\[14\] L. Torvalds *et al.*, *Linux kernel source, tag v6.12 (commit adc21867)*. Available: <https://github.com/torvalds/linux/tree/v6.12> — `@src:linux-6.12`
 
-\[13\] R. Felker *et al.*, *musl libc, tag v1.2.6*. Available: <https://git.musl-libc.org/cgit/musl/tree/?h=v1.2.6> — `@src:musl-1.2.6`
+\[15\] R. Felker *et al.*, *musl libc, tag v1.2.6*. Available: <https://git.musl-libc.org/cgit/musl/tree/?h=v1.2.6> — `@src:musl-1.2.6`
 
-\[14\] .NET Foundation and Contributors, *dotnet/runtime, tag v10.0.14 (commit 6aa72daa)*. Available: <https://github.com/dotnet/runtime/tree/v10.0.14> — `@src:dotnet-runtime-10.0.14`
+\[16\] .NET Foundation and Contributors, *dotnet/runtime, tag v10.0.14 (commit 6aa72daa)*. Available: <https://github.com/dotnet/runtime/tree/v10.0.14> — `@src:dotnet-runtime-10.0.14`
 
-\[15\] .NET Foundation and Contributors, *dotnet/roslyn, commit 02b35215 (SDK 10.0.403)*. Available: <https://github.com/dotnet/roslyn/tree/02b3521586eb6dd9e6e4e62b6bec0f2e35b8cc60> — `@src:roslyn-02b35215`
+\[17\] .NET Foundation and Contributors, *dotnet/roslyn, commit 02b35215 (SDK 10.0.403)*. Available: <https://github.com/dotnet/roslyn/tree/02b3521586eb6dd9e6e4e62b6bec0f2e35b8cc60> — `@src:roslyn-02b35215`
 
-\[16\] Containers project, *containers/common: pkg/seccomp/seccomp.json*. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://github.com/containers/common/blob/main/pkg/seccomp/seccomp.json> — `@src:containers-common-seccomp`
+\[18\] Containers project, *containers/common: pkg/seccomp/seccomp.json*. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://github.com/containers/common/blob/main/pkg/seccomp/seccomp.json> — `@src:containers-common-seccomp`
 
 ## Linux man pages
 
-\[17\] Linux man-pages project, “read(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/read.2.html> — `@man:read.2`
+\[19\] Linux man-pages project, “read(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/read.2.html> — `@man:read.2`
 
-\[18\] Linux man-pages project, “write(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/write.2.html> — `@man:write.2`
+\[20\] Linux man-pages project, “write(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/write.2.html> — `@man:write.2`
 
-\[19\] Linux man-pages project, “poll(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/poll.2.html> — `@man:poll.2`
+\[21\] Linux man-pages project, “poll(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/poll.2.html> — `@man:poll.2`
 
-\[20\] Linux man-pages project, “epoll(7) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man7/epoll.7.html> — `@man:epoll.7`
+\[22\] Linux man-pages project, “epoll(7) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man7/epoll.7.html> — `@man:epoll.7`
 
-\[21\] Linux man-pages project, “epoll_ctl(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/epoll_ctl.2.html> — `@man:epoll_ctl.2`
+\[23\] Linux man-pages project, “epoll_ctl(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/epoll_ctl.2.html> — `@man:epoll_ctl.2`
 
-\[22\] Linux man-pages project, “eventfd(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/eventfd.2.html> — `@man:eventfd.2`
+\[24\] Linux man-pages project, “eventfd(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/eventfd.2.html> — `@man:eventfd.2`
 
-\[23\] Linux man-pages project, “timerfd_create(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/timerfd_create.2.html> — `@man:timerfd_create.2`
+\[25\] Linux man-pages project, “timerfd_create(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/timerfd_create.2.html> — `@man:timerfd_create.2`
 
-\[24\] Linux man-pages project, “pipe(7) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man7/pipe.7.html> — `@man:pipe.7`
+\[26\] Linux man-pages project, “pipe(7) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man7/pipe.7.html> — `@man:pipe.7`
 
-\[25\] Linux man-pages project, “socket(7) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man7/socket.7.html> — `@man:socket.7`
+\[27\] Linux man-pages project, “socket(7) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man7/socket.7.html> — `@man:socket.7`
 
-\[26\] Linux man-pages project, “proc_pid_fdinfo(5) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man5/proc_pid_fdinfo.5.html> — `@man:proc_pid_fdinfo.5`
+\[28\] Linux man-pages project, “proc_pid_fdinfo(5) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man5/proc_pid_fdinfo.5.html> — `@man:proc_pid_fdinfo.5`
 
-\[27\] Linux man-pages project, “seccomp(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/seccomp.2.html> — `@man:seccomp.2`
+\[29\] Linux man-pages project, “seccomp(2) — Linux manual page.” Accessed: Nov. 25, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/seccomp.2.html> — `@man:seccomp.2`
+
+\[30\] Linux man-pages project, “syscall(2) — Linux manual page.” Accessed: Dec. 24, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/syscall.2.html> — `@man:syscall.2`
+
+\[31\] Linux man-pages project, “errno(3) — Linux manual page.” Accessed: Dec. 24, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man3/errno.3.html> — `@man:errno.3`
+
+\[32\] Linux man-pages project, “fcntl(2) — Linux manual page.” Accessed: Dec. 24, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/fcntl.2.html> — `@man:fcntl.2`
+
+\[33\] Linux man-pages project, “pipe(2) — Linux manual page.” Accessed: Dec. 24, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/pipe.2.html> — `@man:pipe.2`
+
+\[34\] Linux man-pages project, “ptrace(2) — Linux manual page.” Accessed: Dec. 24, 2026. \[Online\]. Available: <https://man7.org/linux/man-pages/man2/ptrace.2.html> — `@man:ptrace.2`
 
 ## Vendor documentation
 
-\[28\] Microsoft, “Debug ThreadPool Starvation,” Microsoft Learn (.NET). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-threadpool-starvation> — `@doc:ms-threadpool-starvation`
+\[35\] Microsoft, “Debug ThreadPool Starvation,” Microsoft Learn (.NET). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/debug-threadpool-starvation> — `@doc:ms-threadpool-starvation`
 
-\[29\] Microsoft, “Memory\<T\> and Span\<T\> usage guidelines,” Microsoft Learn (.NET). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines> — `@doc:ms-memory-guidelines`
+\[36\] Microsoft, “Memory\<T\> and Span\<T\> usage guidelines,” Microsoft Learn (.NET). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines> — `@doc:ms-memory-guidelines`
 
-\[30\] Microsoft, “System.IO.Pipelines,” Microsoft Learn (.NET). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines> — `@doc:ms-pipelines`
+\[37\] Microsoft, “System.IO.Pipelines,” Microsoft Learn (.NET). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/standard/io/pipelines> — `@doc:ms-pipelines`
 
-\[31\] Microsoft, “dotnet-counters,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters> — `@doc:ms-dotnet-counters`
+\[38\] Microsoft, “dotnet-counters,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-counters> — `@doc:ms-dotnet-counters`
 
-\[32\] Microsoft, “dotnet-stack,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-stack> — `@doc:ms-dotnet-stack`
+\[39\] Microsoft, “dotnet-stack,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-stack> — `@doc:ms-dotnet-stack`
 
-\[33\] Microsoft, “dotnet-dump,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump> — `@doc:ms-dotnet-dump`
+\[40\] Microsoft, “dotnet-dump,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-dump> — `@doc:ms-dotnet-dump`
 
-\[34\] Microsoft, “dotnet-trace,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace> — `@doc:ms-dotnet-trace`
+\[41\] Microsoft, “dotnet-trace,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace> — `@doc:ms-dotnet-trace`
 
-\[35\] Microsoft, “dotnet-gcdump,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-gcdump> — `@doc:ms-dotnet-gcdump`
+\[42\] Microsoft, “dotnet-gcdump,” Microsoft Learn (.NET diagnostics). Accessed: Nov. 25, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-gcdump> — `@doc:ms-dotnet-gcdump`
 
-\[36\] Podman project, “podman-run(1),” Podman documentation. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://docs.podman.io/en/latest/markdown/podman-run.1.html> — `@doc:podman-run`
+\[43\] Podman project, “podman-run(1),” Podman documentation. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://docs.podman.io/en/latest/markdown/podman-run.1.html> — `@doc:podman-run`
 
-\[37\] Podman project, “podman-machine(1),” Podman documentation. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://docs.podman.io/en/latest/markdown/podman-machine.1.html> — `@doc:podman-machine`
+\[44\] Podman project, “podman-machine(1),” Podman documentation. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://docs.podman.io/en/latest/markdown/podman-machine.1.html> — `@doc:podman-machine`
+
+\[45\] Microsoft, “Source generation for platform invokes,” Microsoft Learn (.NET). Accessed: Dec. 24, 2026. \[Online\]. Available: <https://learn.microsoft.com/en-us/dotnet/standard/native-interop/pinvoke-source-generation> — `@doc:ms-pinvoke-source-generation`
 
 ## Tools
 
-\[38\] ICSharpCode team, *ILSpy / ilspycmd 11.2.0.10050*. Available: <https://github.com/icsharpcode/ILSpy> — `@tool:ilspy`
+\[46\] ICSharpCode team, *ILSpy / ilspycmd 11.2.0.10050*. Available: <https://github.com/icsharpcode/ILSpy> — `@tool:ilspy`
 
-\[39\] A. Shchekin, *SharpLab*. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://sharplab.io/> — `@tool:sharplab`
+\[47\] A. Shchekin, *SharpLab*. Accessed: Nov. 25, 2026. \[Online\]. Available: <https://sharplab.io/> — `@tool:sharplab`

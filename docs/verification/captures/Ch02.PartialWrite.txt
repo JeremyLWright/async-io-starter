@@ -1,0 +1,12 @@
+# Ch02 demo 2 — PartialWrite: 1 MiB write into a 64 KiB O_NONBLOCK pipe; EAGAIN; F_GETPIPE_SZ; F_SETPIPE_SZ to pipe-max-size
+# date: 2026-11-10T00:35:47Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: dotnet .artifacts/bin/PartialWrite/release/PartialWrite.dll
+
+page size 4096  pipe-max-size 1048576  F_GETPIPE_SZ 65536
+1 empty pipe        : write(1 MiB) = 65536 B = 16 pages
+2 full pipe         : write(1 MiB) = -1 errno=EAGAIN
+3 drained 65536 B; F_GETPIPE_SZ = 65536
+4 F_SETPIPE_SZ(1048576) -> 1048576 B = 256 pages
+5 resized, empty    : write(1 MiB) = 1048576 B = 256 pages
+6 drained 1048576 B
+exit=0

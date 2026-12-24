@@ -1,0 +1,41 @@
+# Ch02 demo 1 — EagainLoop under strace -c -f -e trace=read (the kernel counts; strace slows every syscall)
+# date: 2026-11-10T00:35:34Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  strace: strace -- version 6.19
+# cmd: strace -c -f -e trace=read -- dotnet .artifacts/bin/EagainLoop/release/EagainLoop.dll blocking|nonblocking 2000
+
+## blocking
+strace: Process 427 attached
+strace: Process 428 attached
+strace: Process 429 attached
+strace: Process 430 attached
+strace: Process 431 attached
+strace: Process 432 attached
+strace: Process 433 attached
+blocking   pid=426 tid=426 fd 34 -> pipe:[478102]  [pos: 0 flags: 02000000 mnt_id: 18 ino: 478102]
+strace: Process 434 attached
+while waiting: reader state=S wchan=anon_pipe_read
+read() calls=1  EAGAIN=0  wall=2010 ms  cpu=2 ms  ≈ 0 % of one core
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.002449          38        63           read
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.002449          38        63           total
+exit=0
+
+## nonblocking
+strace: Process 438 attached
+strace: Process 439 attached
+strace: Process 440 attached
+strace: Process 441 attached
+strace: Process 442 attached
+strace: Process 443 attached
+strace: Process 444 attached
+O_NONBLOCK pid=437 tid=437 fd 34 -> pipe:[478158]  [pos: 0 flags: 02004000 mnt_id: 18 ino: 478158]
+strace: Process 445 attached
+while waiting: reader state=t wchan=0
+read() calls=20,100  EAGAIN=20,099  wall=2008 ms  cpu=198 ms  ≈ 10 % of one core
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.096589           4     20162     20099 read
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.096589           4     20162     20099 total
+exit=0

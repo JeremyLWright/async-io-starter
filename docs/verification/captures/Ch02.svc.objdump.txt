@@ -1,0 +1,66 @@
+# Ch02 — the syscall instruction on arm64 as musl 1.2.6 ships it: x8 = syscall number, x0..x5 = arguments, svc #0
+# date: 2026-11-10T00:36:59Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403  musl: musl-1.2.6-r3
+# cmd: nm -D /lib/ld-musl-aarch64.so.1; objdump -d /lib/ld-musl-aarch64.so.1 (binutils 2.45.1)
+
+## read(): loads SYS_read=63 into x0 and calls __syscall_cp (cancellation point), src/unistd/read.c:6
+00000000000697bc <read>:
+   697bc:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+   697c0:	aa0203e3 	mov	x3, x2
+   697c4:	d2800006 	mov	x6, #0x0                   	// #0
+   697c8:	910003fd 	mov	x29, sp
+   697cc:	aa0103e2 	mov	x2, x1
+   697d0:	93407c01 	sxtw	x1, w0
+   697d4:	d2800005 	mov	x5, #0x0                   	// #0
+   697d8:	d2800004 	mov	x4, #0x0                   	// #0
+   697dc:	d28007e0 	mov	x0, #0x3f                  	// #63
+   697e0:	97ffdc65 	bl	60974 <tcsetwinsize+0x19c>
+   697e4:	a8c17bfd 	ldp	x29, x30, [sp], #16
+   697e8:	17fee5a0 	b	22e68 <feupdateenv+0x2274>
+
+## write(): SYS_write=64, same path, src/unistd/write.c:6
+0000000000069d7c <write>:
+   69d7c:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+   69d80:	aa0203e3 	mov	x3, x2
+   69d84:	d2800006 	mov	x6, #0x0                   	// #0
+   69d88:	910003fd 	mov	x29, sp
+   69d8c:	aa0103e2 	mov	x2, x1
+   69d90:	93407c01 	sxtw	x1, w0
+   69d94:	d2800005 	mov	x5, #0x0                   	// #0
+   69d98:	d2800004 	mov	x4, #0x0                   	// #0
+   69d9c:	d2800800 	mov	x0, #0x40                  	// #64
+   69da0:	97ffdaf5 	bl	60974 <tcsetwinsize+0x19c>
+   69da4:	a8c17bfd 	ldp	x29, x30, [sp], #16
+   69da8:	17fee430 	b	22e68 <feupdateenv+0x2274>
+
+## __syscall_cp_asm (src/thread/aarch64/syscall_cp.s:17-30): check cancel flag, shuffle nr into x8 and args into x0..x5, svc #0, ret
+   60cd4:	b9400000 	ldr	w0, [x0]
+   60cd8:	35000140 	cbnz	w0, 60d00 <__tls_get_addr+0x1e8>
+   60cdc:	aa0103e8 	mov	x8, x1
+   60ce0:	aa0203e0 	mov	x0, x2
+   60ce4:	aa0303e1 	mov	x1, x3
+   60ce8:	aa0403e2 	mov	x2, x4
+   60cec:	aa0503e3 	mov	x3, x5
+   60cf0:	aa0603e4 	mov	x4, x6
+   60cf4:	aa0703e5 	mov	x5, x7
+   60cf8:	d4000001 	svc	#0x0
+   60cfc:	d65f03c0 	ret
+--
+
+## readlink(): a wrapper with the svc inline — mov x8,#78 (SYS_readlinkat), svc #0; return value in x0
+00000000000697ec <readlink>:
+   697ec:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+   697f0:	aa0003e6 	mov	x6, x0
+   697f4:	910003fd 	mov	x29, sp
+   697f8:	b4000202 	cbz	x2, 69838 <readlink+0x4c>
+   697fc:	aa0103e4 	mov	x4, x1
+   69800:	aa0203e3 	mov	x3, x2
+   69804:	910063e5 	add	x5, sp, #0x18
+   69808:	d28009c8 	mov	x8, #0x4e                  	// #78
+   6980c:	92800c60 	mov	x0, #0xffffffffffffff9c    	// #-100
+   69810:	aa0603e1 	mov	x1, x6
+   69814:	aa0403e2 	mov	x2, x4
+   69818:	d4000001 	svc	#0x0
+   6981c:	0a807c01 	and	w1, w0, w0, asr #31
+
+## syscall numbers, musl arch/aarch64/bits/syscall.h.in (generic table): read=63 write=64 pipe2=59 fcntl=25 close=57 epoll_pwait=22 readlinkat=78
+## svc instructions in this libc: 484

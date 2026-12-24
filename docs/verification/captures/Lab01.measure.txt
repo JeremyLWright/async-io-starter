@@ -1,0 +1,25 @@
+# Lab01 — 'measure' and 'fds' on the reference solution; 'measure' on the starter (exit 3 = TODO not done)
+# date: 2026-11-10T00:37:21Z  kernel: 7.2.7-200.fc44.aarch64  arch: aarch64  alpine: 3.24.4  sdk: 10.0.403
+# cmd: dotnet .artifacts/bin/Lab01.Solution/release/Lab01.Solution.dll measure|fds ; dotnet .artifacts/bin/Lab01/release/Lab01.dll measure
+
+## solution: measure
+page size: 4096 (Environment.SystemPageSize=4096)
+pipe capacity: measured=65536 B = 16 pages; F_GETPIPE_SZ=65536; /proc/sys/fs/pipe-max-size=1048576
+WriteAll(1 MiB): write calls=31 waits=15 received=1048576 identical=True
+exit=0
+
+## solution: fds (stdout/stderr are this capture file; fd 0 is the compose tty pipe)
+pid=23  O_NONBLOCK=04000 O_CLOEXEC=02000000 (octal, as fdinfo prints them)
+  fd 0 -> pipe:[500449]  [pos: 0 flags: 00 mnt_id: 18 ino: 500449]
+  fd 1 -> /work/docs/verification/captures/Lab01.measure.txt  [pos: 834 flags: 0400001 mnt_id: 652 ino: 172395172]
+  fd 2 -> /work/docs/verification/captures/Lab01.measure.txt  [pos: 949 flags: 0400001 mnt_id: 652 ino: 172395172]
+  fd 26 -> pipe:[504126]  [pos: 0 flags: 02000000 mnt_id: 18 ino: 504126]
+  fd 27 -> pipe:[504126]  [pos: 0 flags: 02000001 mnt_id: 18 ino: 504126]
+  fd 28 -> pipe:[504127]  [pos: 0 flags: 02004000 mnt_id: 18 ino: 504127]
+  fd 29 -> pipe:[504127]  [pos: 0 flags: 02004001 mnt_id: 18 ino: 504127]
+open fds now: 40
+exit=0
+
+## starter: measure
+TODO not implemented: Lab01: PageSize
+exit=3
