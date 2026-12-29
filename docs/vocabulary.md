@@ -75,5 +75,22 @@ Phase 1 deliverable 4. Use these words exactly; each has one meaning in the cour
 - **Default profile** — Podman's seccomp profile (`/usr/share/containers/seccomp.json`), applied automatically; `Seccomp: 2` in `/proc/self/status`, asserted by Lab00. **Unconfined** — `Seccomp: 0`; never expected under Podman, and a sign you ran outside compose with `--security-opt seccomp=unconfined`.
 - **Site vs iteration** — an *await site* is a textual `await`; one site in a loop is still one state in the state machine.
 
+**libc and platform words (Deep Dive: libc)**
+- **libc** — the C library of a Linux system: system call wrappers, the C standard library, threads and, with it, the loader. *glibc* and *musl* are two implementations. Not "the C runtime", which is the Windows term.
+- **System call** — a program's request to the kernel, made by a CPU instruction (`svc` on arm64) that switches into the kernel; the result comes back in a register. Not the libc function that makes it.
+- **System call wrapper** — the libc function that places arguments in registers, enters the kernel, and turns a negative result into `errno` and −1.
+- **errno** — the per-thread variable where libc leaves the error number after a failed call. The numbers are the kernel's; the variable is libc's. Read it into a local before the next call.
+- **Loader** — the program named in an executable's `PT_INTERP`; it maps the shared libraries and connects their symbols. On musl it is the same file as libc.
+- **ABI** — what compiled code assumes about other compiled code: symbol names, layouts, registers. **API** — what source code assumes.
+- **vDSO** — code the kernel maps into every process so that some calls, such as reading the clock, need no system call.
+- **RID** — .NET's name for a platform. On Linux it includes the libc.
+- **POSIX** — the standard for the operating system interface, at source level. Not a synonym for Linux or libc.
+- **Win32** — the documented Windows API, whichever DLL holds it. Not "kernel32", which is one file.
+- **Native API** — the `Nt…`/`Zw…` functions in `ntdll`, below Win32. Partly documented.
+- **UCRT** — Windows' C library. It sits above Win32, so do not call it "Windows' libc" without saying that.
+- **Subsystem (Windows)** — a user-mode environment that presents one operating system's API over the NT kernel.
+- **Interposition** — placing a function ahead of libc's by symbol order, as `LD_PRELOAD` does. Prefer it to "hooking" on Linux.
+- **Observe / block** — the two powers of a tool that watches a program. Not "detect / prevent".
+
 **Evidence labels**
 - **[SRC]** read from pinned source/docs · **[RUN]** executed on the pinned image · **[INF]** synthesis · **[UNV]** not verified. Every number in a slide carries one of these plus its environment label (kernel, SDK/runtime patch, arch, CPUs, seccomp mode).

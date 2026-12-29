@@ -9,7 +9,7 @@ worksheets to this repository.
 
 | Release | Chapters | Labs | Worksheets | Solutions and answer keys published |
 |---|---|---|---|---|
-| R1 | Overview, Glossary, Ch00, Ch01a, Ch01b | Lab00 | W00, W01, W04, W08, W09 | — |
+| R1 | Overview, Glossary, Glossary2, Ch00, Ch01a, Ch01b | Lab00 | W00, W01, W04, W08, W09 | — |
 | R2 | Ch02 | Lab01 | — | W00 key, W01 key |
 
 ## 1. Fork this repo

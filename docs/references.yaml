@@ -6,7 +6,7 @@
 # Rules
 # - `id` is the stable citation key. Never rename or reuse one; scripts and docs cite it as [SRC @id].
 #   Key shape: author+year+word for named works; prefix:name for the rest
-#   (src: pinned source tree · man: man page · spec: · doc: vendor docs · tool:).
+#   (src: pinned source tree · man: man page · spec: · doc: vendor docs · gh: GitHub issue or PR · tool:).
 # - `cited-in` and `for` are course fields (ignored by citeproc): files that name the work (ChNN = docs/chapters, WNN = docs/homework,
 #   LabNN = verification note or README; *.md = docs/), and what the work is evidence of. Update cited-in when you add a citation.
 # - Source code at a pinned tree is ONE entry per tree. Individual files stay inline as path:line (authoring-prompt.md);
@@ -28,6 +28,20 @@ references:
   accessed: {date-parts: [[2026, 11, 25]]}
   cited-in: [Ch00, Ch01a, Ch01b, W00, W01, caveats.md, research.md, syllabus.md, vocabulary.md]
   for: The course thesis; Windows completion chain (IRP/ISR/DPC/APC/IOCP), caveat #2.
+
+- id: chisnall2018
+  type: article-journal
+  title: "C Is Not a Low-Level Language: Your Computer Is Not a Fast PDP-11"
+  author: [{family: Chisnall, given: David}]
+  container-title: ACM Queue
+  volume: 16
+  issue: 2
+  issued: {date-parts: [[2018, 4]]}
+  DOI: 10.1145/3212477.3212479
+  URL: https://queue.acm.org/doi/10.1145/3212477.3212479
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [syllabus.md, review/libc-research.md]
+  for: "The CPU presents a simpler machine than the one it is, which the article attributes to C. It never mentions libc."
 
 - id: kegel1999c10k
   type: article-magazine
@@ -141,7 +155,181 @@ references:
   cited-in: [research.md]
   for: Sync-over-async anti-patterns.
 
-# ── Language specifications ───────────────────────────────────────────────────────────────────────────
+- id: ritchie1993chist
+  type: paper-conference
+  title: The Development of the C Language
+  author: [{family: Ritchie, given: Dennis M.}]
+  container-title: "Second ACM SIGPLAN Conference on History of Programming Languages (HOPL-II)"
+  issued: {date-parts: [[1993, 4]]}
+  DOI: 10.1145/154766.155580
+  URL: https://www.bell-labs.com/usr/dmr/www/chist.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Lesk's portable I/O package became stdio; C has no I/O of its own; ANSI C dates.
+
+- id: green1998glibc2
+  type: article-magazine
+  title: Glibc 2 HOWTO
+  author: [{family: Green, given: Eric}]
+  container-title: The Linux Documentation Project
+  issued: {date-parts: [[1998, 6, 22]]}
+  URL: https://tldp.org/HOWTO/Glibc2-HOWTO.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Compiling against the other libc in 1998 (sections 1 and 6 read).
+
+- id: alpine2014switch
+  type: article-magazine
+  title: Alpine Linux has switched to musl libc
+  author: [{literal: Alpine Linux Development Team}]
+  container-title: alpinelinux.org
+  issued: {date-parts: [[2014, 4, 9]]}
+  URL: https://www.alpinelinux.org/posts/Alpine-Linux-has-switched-to-musl-libc.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Date of the edge branch's move from uClibc to musl.
+
+- id: alpine2021v314
+  type: webpage
+  title: Release Notes for Alpine 3.14.0
+  author: [{literal: Alpine Linux wiki contributors}]
+  URL: https://wiki.alpinelinux.org/wiki/Release_Notes_for_Alpine_3.14.0
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: faccessat2 answered with EPERM instead of ENOSYS on older Docker hosts.
+
+- id: lander2018netcore21
+  type: article-magazine
+  title: Announcing .NET Core 2.1
+  author: [{family: Lander, given: Rich}]
+  container-title: .NET Blog
+  issued: {date-parts: [[2018, 5, 30]]}
+  URL: https://devblogs.microsoft.com/dotnet/announcing-net-core-2-1/
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: First release to support Alpine; linux-musl RID; "All of the other runtime IDs assume glibc."
+
+- id: yodaiken2021
+  type: article-magazine
+  title: "Your computer is a fast PDP-11 and more on C, the C standard and computer architecture"
+  author: [{family: Yodaiken, given: Victor}]
+  container-title: yodaiken.com
+  issued: {date-parts: [[2021, 5, 21]]}
+  URL: https://www.yodaiken.com/2021/05/21/your-computer-is-a-fast-pdp-11-and-more-on-c-the-c-standard-and-computer-architecture/
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Strongest published rebuttal of chisnall2018.
+
+- id: lobsters2025
+  type: webpage
+  title: "C Is Not a Low-level Language (2018): discussion"
+  container-title: Lobsters
+  issued: {date-parts: [[2025, 1, 5]]}
+  URL: https://lobste.rs/s/xjwix5/c_is_not_low_level_language_2018
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: "Chisnall (david_chisnall): low level is not one-dimensional; mpweiher: the instruction set hides the machine too."
+
+- id: kell2017
+  type: paper-conference
+  title: "Some Were Meant for C: The Endurance of an Unmanageable Language"
+  author: [{family: Kell, given: Stephen}]
+  container-title: "Onward! 2017"
+  page: 229-245
+  issued: {date-parts: [[2017, 10, 25]]}
+  DOI: 10.1145/3133850.3133867
+  URL: https://www.humprog.org/~stephen/research/papers/kell17some-preprint.pdf
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: C endures because it communicates; libc named as infrastructure.
+
+- id: desires2022
+  type: article-magazine
+  title: "C Isn't A Programming Language Anymore"
+  author: [{family: Desires, given: Aria}]
+  container-title: faultlore.com
+  issued: {date-parts: [[2022, 3, 16]]}
+  URL: https://faultlore.com/blah/c-isnt-a-language/
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: C as the protocol between languages and operating systems.
+
+- id: nvidia2007cuda1
+  type: report
+  title: "CUDA Programming Guide, version 1.0"
+  author: [{literal: NVIDIA}]
+  issued: {date-parts: [[2007, 6, 23]]}
+  URL: https://developer.download.nvidia.com/compute/cuda/1.0/NVIDIA_CUDA_Programming_Guide_1.0.pdf
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: CUDA as an extension to C.
+
+- id: lucovsky1989subsystem
+  type: report
+  title: "NT OS/2 Subsystem Design Rationale"
+  author: [{family: Lucovsky, given: Mark H.}]
+  publisher: Microsoft Corporation
+  note: "Revision 1.3. Unofficial host; footer: subject to the Windows Research Kernel License"
+  issued: {date-parts: [[1989, 6, 1]]}
+  URL: https://computernewb.com/~lily/files/Documents/NTDesignWorkbook/ntdesrtl.pdf
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "NT's native API with OS/2 and POSIX as protected subsystems, and the two designs rejected."
+
+- id: chen2006forwarders
+  type: post-weblog
+  title: "Exported functions that are really forwarders"
+  author: [{family: Chen, given: Raymond}]
+  container-title: The Old New Thing
+  issued: {date-parts: [[2006, 7, 19]]}
+  URL: https://devblogs.microsoft.com/oldnewthing/20060719-24/?p=30473
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "EnterCriticalSection is forwarded from kernel32 to ntdll."
+
+- id: chen2014loaderlock
+  type: post-weblog
+  title: "The case of the orphaned LpdrLoaderLock critical section"
+  author: [{family: Chen, given: Raymond}]
+  container-title: The Old New Thing
+  issued: {date-parts: [[2014, 8, 8]]}
+  URL: https://devblogs.microsoft.com/oldnewthing/20140808-00/?p=293
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "The loader lock is an ntdll symbol."
+
+- id: chen2024firstthread
+  type: post-weblog
+  title: "The case of a program that crashed on its first instruction"
+  author: [{family: Chen, given: Raymond}]
+  container-title: The Old New Thing
+  issued: {date-parts: [[2024, 11, 8]]}
+  URL: https://devblogs.microsoft.com/oldnewthing/20241108-00/?p=110490
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "Thread start, thread pool worker and heap symbols in ntdll."
+
+- id: loewen2019wsl2
+  type: post-weblog
+  title: "Announcing WSL 2"
+  author: [{family: Loewen, given: Craig}]
+  container-title: Windows Command Line
+  issued: {date-parts: [[2019, 5, 6]]}
+  URL: https://devblogs.microsoft.com/commandline/announcing-wsl-2
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "WSL 2 uses a real Linux kernel; limits of the WSL 1 translation layer."
+
+- id: jurczyk-syscalls
+  type: software
+  title: "j00ru/windows-syscalls, commit 8a6806ac"
+  author: [{family: Jurczyk, given: Mateusz}]
+  version: 8a6806ac9148633e8afbbdb42e6002930b002741
+  URL: https://github.com/j00ru/windows-syscalls
+  cited-in: [caveats.md, review/libc-research.md]
+  for: NtReadFile's number across Windows versions (x64/json/nt-per-syscall.json).
+
+# ── Specifications and standards ──────────────────────────────────────────────────────────────────────
 
 - id: spec:ecma334-7
   type: standard
@@ -173,6 +361,39 @@ references:
   cited-in: [Ch02]
   for: "Integer arguments go in the same registers whether named or variadic."
 
+- id: spec:c89-rationale
+  type: standard
+  title: "Rationale for American National Standard for Information Systems - Programming Language - C"
+  author: [{literal: X3J11}]
+  issued: {date-parts: [[1989]]}
+  URL: https://www.lysator.liu.se/c/rat/title.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: "§4.9: open/read/write deliberately not standardised; §4.1.3: errno kept with reluctance; §1.5: the division with IEEE 1003."
+
+- id: spec:posix1-1988
+  type: standard
+  title: "IEEE Std 1003.1-1988, Portable Operating System Interface for Computer Environments"
+  author: [{literal: IEEE}]
+  issued: {date-parts: [[1988]]}
+  note: Read as reproduced in NIST FIPS PUB 151-1
+  ISBN: 1-55937-003-3
+  URL: https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub151-1.pdf
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: "§B.1.2.2: no distinction between library functions and system calls; §B.1.4: the division with ANSI C."
+
+- id: spec:posix1-2024
+  type: standard
+  title: "The Open Group Base Specifications Issue 8 (IEEE Std 1003.1-2024)"
+  author: [{literal: IEEE}, {literal: The Open Group}]
+  note: "Read: XBD chapter 1, XSH section 2.3, and the rationale on system calls"
+  issued: {date-parts: [[2024]]}
+  URL: https://pubs.opengroup.org/onlinepubs/9799919799/
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [caveats.md, review/libc-win32-research.md]
+  for: "Source-level portability; binary portability out of scope; system call versus library routine is an implementation detail; errno rules."
+
 # ── Pinned source trees (path:line citations resolve against these) ───────────────────────────────────
 
 - id: src:linux-6.12
@@ -182,7 +403,7 @@ references:
   version: v6.12 (adc218676eef25575469234709c2d87185ca223a)
   URL: https://github.com/torvalds/linux/tree/v6.12
   url-template: https://github.com/torvalds/linux/blob/v6.12/{path}#L{line}
-  cited-in: [Ch00, Ch01a, Ch01b, Ch02, Ch03, Ch05, Ch06, W00, W01, Lab00, Lab03, caveats.md, research.md]
+  cited-in: [Ch00, Ch01a, Ch01b, Ch02, Ch03, Ch05, Ch06, W00, W01, Lab00, Lab03, caveats.md, research.md, review/libc-research.md, review/libc-win32-research.md]
   for: Wait queues, epoll, socket wakeups, loopback path.
 
 - id: src:musl-1.2.6
@@ -192,7 +413,7 @@ references:
   version: v1.2.6
   URL: https://git.musl-libc.org/cgit/musl/tree/?h=v1.2.6
   url-template: https://git.musl-libc.org/cgit/musl/tree/{path}?h=v1.2.6#n{line}
-  cited-in: [Ch00, Ch02, Ch05, Ch06, research.md]
+  cited-in: [Ch00, Ch02, Ch05, Ch06, research.md, caveats.md, review/libc-research.md, review/libc-win32-research.md]
   for: Syscall wrappers (recv → recvfrom, epoll_wait → epoll_pwait), default thread stack size.
 
 - id: src:dotnet-runtime-10.0.14
@@ -202,7 +423,7 @@ references:
   version: v10.0.14 (6aa72daa24f66c01c3d7b6a32519e9d21396deec)
   URL: https://github.com/dotnet/runtime/tree/v10.0.14
   url-template: https://github.com/dotnet/runtime/blob/v10.0.14/{path}#L{line}
-  cited-in: [Ch00, Ch04, Ch05, Ch06, Ch07a, Ch09, Ch11, W00, W09, Lab03, Lab04, caveats.md, research.md, syllabus.md]
+  cited-in: [Ch00, Ch04, Ch05, Ch06, Ch07a, Ch09, Ch11, W00, W09, Lab03, Lab04, caveats.md, research.md, syllabus.md, review/libc-research.md, review/libc-win32-research.md]
   for: SocketAsyncEngine/SocketAsyncContext, System.Native, thread pool, async builders, BOTR design docs.
 
 - id: src:roslyn-02b35215
@@ -224,6 +445,81 @@ references:
   cited-in: [Lab00, caveats.md, environment.md, research.md, vocabulary.md]
   for: Podman default seccomp profile (no io_uring_*). The profile in force is the one on the Podman machine (research.md §1.0).
 
+- id: src:unix-history
+  type: software
+  title: "Unix History Repository, tags Research-V5, Research-V6 and Research-V7"
+  author: [{family: Spinellis, given: Diomidis}]
+  URL: https://github.com/dspinellis/unix-history-repo
+  url-template: https://github.com/dspinellis/unix-history-repo/blob/Research-V7/{path}#L{line}
+  cited-in: [review/libc-research.md]
+  for: "read.s and cerror.s (V6: usr/source/s5, s4), libc sources and intro.3 (V7), Lesk's iolib (V6)."
+
+- id: src:glibc-2.0.1
+  type: software
+  title: GNU C Library 2.0.1
+  author: [{family: Drepper, given: Ulrich}, {family: McGrath, given: Roland}, {literal: others}]
+  version: 2.0.1
+  issued: {date-parts: [[1997, 2, 4]]}
+  URL: https://ftp.gnu.org/gnu/glibc/glibc-2.0.1.tar.gz
+  cited-in: [review/libc-research.md]
+  for: 2.0 release date, shlib-versions (libc.so.6), FAQ on incompatibilities with Linux libc, original author.
+
+- id: src:glibc-2.41
+  type: software
+  title: "GNU C Library, tag glibc-2.41"
+  author: [{literal: The GNU C Library authors}]
+  version: glibc-2.41
+  URL: https://sourceware.org/git/?p=glibc.git;a=tree;hb=refs/tags/glibc-2.41
+  url-template: https://sourceware.org/git/?p=glibc.git;a=blob;f={path};hb=refs/tags/glibc-2.41#l{line}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: errno, malloc, clone3 fallback, symbol versions, static linking warnings, vDSO use, minimum kernel.
+
+- id: src:linux-libc5
+  type: software
+  title: Linux C library (libc5) CVS snapshot
+  author: [{family: Lu, given: H.J.}]
+  URL: https://mirrors.edge.kernel.org/pub/linux/libs/libc5/libc5.cvs.tar.gz
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Lu's own words on libc 6 (libc/libc6,v) and the 1992 ChangeLog.
+
+- id: src:go-1.27.5
+  type: software
+  title: "golang/go, tag go1.27.5"
+  author: [{literal: The Go Authors}]
+  version: go1.27.5
+  URL: https://github.com/golang/go/tree/go1.27.5
+  url-template: https://github.com/golang/go/blob/go1.27.5/{path}#L{line}
+  cited-in: [review/libc-research.md]
+  for: Raw system calls on Linux; libSystem on macOS; libc on OpenBSD.
+
+- id: src:apple-xnu
+  type: software
+  title: "apple-oss-distributions/xnu, tags xnu-3248.60.10 and xnu-3789.1.32"
+  author: [{literal: Apple Inc.}]
+  URL: https://github.com/apple-oss-distributions/xnu
+  cited-in: [review/libc-research.md]
+  for: gettimeofday gains a third argument (bsd/kern/syscalls.master, lines 185 and 182).
+
+- id: src:ms-ucrt-10.0.22621.3
+  type: software
+  title: "Windows SDK CRT Source"
+  author: [{literal: Microsoft}]
+  version: 10.0.22621.3
+  URL: https://www.nuget.org/packages/Microsoft.Windows.SDK.CRTSource/10.0.22621.3
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "The UCRT's _read calls ReadFile, then maps the Win32 code to errno."
+
+- id: src:dotnet-docker
+  type: software
+  title: "dotnet/dotnet-docker, runtime-deps 10.0 alpine3.24 arm64v8 Dockerfile"
+  author: [{literal: .NET Foundation and Contributors}]
+  URL: https://github.com/dotnet/dotnet-docker/blob/main/src/runtime-deps/10.0/alpine3.24/arm64v8/Dockerfile
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: Invariant globalization is set because the Alpine image has no ICU.
+
 # ── Linux man pages (man7.org, unpinned; cite section names, not line numbers) ─────────────────────────
 
 - id: man:read.2
@@ -232,7 +528,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man2/read.2.html
   accessed: {date-parts: [[2026, 11, 25]]}
-  cited-in: [Ch00, Ch01a, Ch01b, Ch02, Ch11, Lab05, syllabus.md]
+  cited-in: [Ch00, Ch01a, Ch01b, Ch02, Ch11, Lab05, syllabus.md, review/libc-win32-research.md, caveats.md]
 
 - id: man:write.2
   type: webpage
@@ -314,7 +610,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man2/seccomp.2.html
   accessed: {date-parts: [[2026, 11, 25]]}
-  cited-in: [research.md]
+  cited-in: [research.md, review/libc-win32-research.md]
 
 - id: man:syscall.2
   type: webpage
@@ -322,7 +618,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man2/syscall.2.html
   accessed: {date-parts: [[2026, 12, 24]]}
-  cited-in: [Ch02]
+  cited-in: [Ch02, review/libc-win32-research.md]
   for: The arm64 instruction, syscall number register, argument and result registers.
 
 - id: man:errno.3
@@ -331,7 +627,7 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man3/errno.3.html
   accessed: {date-parts: [[2026, 12, 24]]}
-  cited-in: [Ch02]
+  cited-in: [Ch02, review/libc-win32-research.md]
   for: errno is per thread; EAGAIN and EWOULDBLOCK have the same value on Linux.
 
 - id: man:fcntl.2
@@ -358,8 +654,64 @@ references:
   author: [{literal: Linux man-pages project}]
   URL: https://man7.org/linux/man-pages/man2/ptrace.2.html
   accessed: {date-parts: [[2026, 12, 24]]}
-  cited-in: [Ch02]
+  cited-in: [Ch02, review/libc-win32-research.md]
   for: Syscall-enter-stop and syscall-exit-stop, the cost of tracing.
+
+- id: man:unix-v4
+  type: report
+  title: "UNIX Programmer's Manual, Fourth Edition (sources)"
+  author: [{family: Thompson, given: Ken}, {family: Ritchie, given: Dennis M.}]
+  publisher: Bell Telephone Laboratories
+  issued: {date-parts: [[1973, 11]]}
+  URL: https://www.tuhs.org/Archive/Distributions/Research/Dennis_v4/v4man.tar.gz
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: libc.a, errno and perror appear; C interfaces join section II.
+
+- id: man:libc.7
+  type: webpage
+  title: "libc(7), Linux man-pages 6.20"
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man7/libc.7.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: Linux libc 4 and 5, and why glibc 2 is libc.so.6.
+
+- id: man:ld.so.8
+  type: webpage
+  title: "ld.so(8) — Linux manual page"
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man8/ld.so.8.html
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [caveats.md, review/libc-win32-research.md]
+  for: "LD_PRELOAD and secure-execution mode."
+
+- id: man:vdso.7
+  type: webpage
+  title: "vdso(7) — Linux manual page"
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man7/vdso.7.html
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [chapters/Glossary2.md]
+  for: "What the vDSO is and what the abbreviation stands for."
+
+- id: man:fanotify.7
+  type: webpage
+  title: "fanotify(7) — Linux manual page"
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man7/fanotify.7.html
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [caveats.md, review/libc-win32-research.md]
+  for: "Notification and permission events, and what is missed."
+
+- id: man:proc_pid_root.5
+  type: webpage
+  title: "proc_pid_root(5) — Linux manual page"
+  author: [{literal: Linux man-pages project}]
+  URL: https://man7.org/linux/man-pages/man5/proc_pid_root.5.html
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [caveats.md, review/libc-win32-research.md]
+  for: "Reading a process's own view of the filesystem."
 
 # ── Vendor documentation ──────────────────────────────────────────────────────────────────────────────
 
@@ -476,6 +828,267 @@ references:
   accessed: {date-parts: [[2026, 12, 24]]}
   cited-in: [Ch02]
   for: LibraryImport generates the P/Invoke stub at compile time.
+
+- id: doc:musl-releases
+  type: webpage
+  title: musl libc Release History
+  author: [{literal: musl libc project}]
+  URL: https://web.archive.org/web/20241218/https://musl.libc.org/releases.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Dates of 0.5.0 and 1.0.0.
+
+- id: doc:musl-differences
+  type: webpage
+  title: Functional differences from glibc
+  author: [{literal: musl libc wiki}]
+  URL: https://wiki.musl-libc.org/functional-differences-from-glibc.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: DNS, thread stack size, symbol versioning.
+
+- id: doc:musl-design
+  type: webpage
+  title: Design Concepts
+  author: [{literal: musl libc wiki}]
+  URL: https://wiki.musl-libc.org/design-concepts.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md, review/libc-win32-research.md]
+  for: Why libc, threads and loader are one file; one rename() upgrades it.
+
+- id: doc:fcos-auto-updates
+  type: webpage
+  title: "Fedora CoreOS: Auto-Updates and Manual Rollbacks"
+  author: [{literal: Fedora Project}]
+  URL: https://docs.fedoraproject.org/en-US/fedora-coreos/auto-updates/
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: The OS is updated as one image.
+
+- id: doc:dotnet-supported-os-10
+  type: webpage
+  title: ".NET 10 - Supported OS versions"
+  author: [{literal: Microsoft}]
+  URL: https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Minimum glibc 2.27 and musl 1.2.3 on Arm64.
+
+- id: doc:dotnet-supported-os-3.0
+  type: webpage
+  title: ".NET Core 3.0 - Supported OS versions"
+  author: [{literal: Microsoft}]
+  URL: https://github.com/dotnet/core/blob/main/release-notes/3.0/3.0-supported-os.md
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: First listing of Alpine on ARM64.
+
+- id: doc:ms-nativeaot-cross
+  type: webpage
+  title: Cross-compilation (Native AOT)
+  author: [{literal: Microsoft}]
+  URL: https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/cross-compile
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: glibc and musl count as different targets.
+
+- id: doc:ms-internal-apis
+  type: webpage
+  title: Calling Internal APIs
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2021, 1, 6]]}
+  URL: https://learn.microsoft.com/en-us/windows/win32/devnotes/calling-internal-apis
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md, review/libc-win32-research.md]
+  for: winternl.h functions may change between releases.
+
+- id: doc:ms-readfile
+  type: webpage
+  title: ReadFile function (fileapi.h)
+  author: [{literal: Microsoft}]
+  URL: https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfile
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md, review/libc-win32-research.md]
+  for: The documented DLL is Kernel32.dll.
+
+- id: doc:ms-ucrt
+  type: webpage
+  title: Universal CRT deployment
+  author: [{literal: Microsoft}]
+  URL: https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md, review/libc-win32-research.md]
+  for: The UCRT is a Windows component since Windows 10.
+
+- id: doc:ms-crt-boundaries
+  type: webpage
+  title: Potential Errors Passing CRT Objects Across DLL Boundaries
+  author: [{literal: Microsoft}]
+  URL: https://learn.microsoft.com/en-us/cpp/c-runtime-library/potential-errors-passing-crt-objects-across-dll-boundaries
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Several C runtimes in one process, each with its own state and heap.
+
+- id: doc:ms-low-level-binaries
+  type: webpage
+  title: "New Low-Level Binaries - Win32 apps"
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2018, 5, 31]]}
+  URL: https://learn.microsoft.com/en-us/previous-versions/windows/win32/win7appqual/new-low-level-binaries
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "What kernelbase.dll holds, and the advice to depend on published APIs."
+
+- id: doc:ms-api-sets
+  type: webpage
+  title: "Windows API sets - Win32 apps"
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2026, 9, 3]]}
+  URL: https://learn.microsoft.com/en-us/windows/win32/apiindex/windows-apisets
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "An API set names a contract, not a file."
+
+- id: doc:ms-libraries-headers
+  type: webpage
+  title: "Libraries and Headers - Windows drivers"
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2022, 7, 12]]}
+  URL: https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/libraries-and-headers
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "Ntdll entry points and the advice on undocumented ones."
+
+- id: doc:ms-getlasterror
+  type: webpage
+  title: "GetLastError function (errhandlingapi.h) - Win32 apps"
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2024, 2, 2]]}
+  URL: https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "Per-thread last error; codes are not part of the API specification."
+
+- id: doc:ms-createthread
+  type: webpage
+  title: "CreateThread function (processthreadsapi.h) - Win32 apps"
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2023, 7, 31]]}
+  URL: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "A thread that uses the CRT should be made by the CRT."
+
+- id: doc:ms-wsl-overview
+  type: webpage
+  title: "Windows Subsystem for Linux Overview"
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2016, 4, 22]]}
+  URL: https://learn.microsoft.com/en-us/archive/blogs/wsl/windows-subsystem-for-linux-overview
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "Subsystem history, SUA, and the design of WSL 1."
+
+- id: doc:ms-wsl-syscalls
+  type: webpage
+  title: "WSL System Calls"
+  author: [{literal: Microsoft}]
+  issued: {date-parts: [[2016, 6, 8]]}
+  URL: https://learn.microsoft.com/en-us/archive/blogs/wsl/wsl-system-calls
+  accessed: {date-parts: [[2026, 12, 29]]}
+  cited-in: [review/libc-win32-research.md]
+  for: "The system call as a contract; about 235 implemented in June 2016; NT x64 stub."
+
+- id: doc:apple-qa1118
+  type: webpage
+  title: "Technical Q&A QA1118: Statically linked binaries on Mac OS X"
+  author: [{literal: Apple Inc.}]
+  issued: {date-parts: [[2011, 9, 20]]}
+  URL: https://developer.apple.com/library/archive/qa/qa1118/_index.html
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: No guarantees at the kernel system call interface.
+
+- id: doc:go1.11
+  type: webpage
+  title: Go 1.11 Release Notes
+  author: [{literal: The Go Authors}]
+  issued: {date-parts: [[2018, 8, 24]]}
+  URL: https://go.dev/doc/go1.11
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: The runtime uses libSystem on macOS.
+
+- id: doc:go1.12
+  type: webpage
+  title: Go 1.12 Release Notes
+  author: [{literal: The Go Authors}]
+  issued: {date-parts: [[2019, 2, 25]]}
+  URL: https://go.dev/doc/go1.12
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: The syscall package follows.
+
+- id: doc:llvm-gpu-libc
+  type: webpage
+  title: libc for GPUs
+  author: [{literal: LLVM Project}]
+  URL: https://libc.llvm.org/gpu/
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: A libc with no operating system below it forwards calls to the host.
+
+# ── GitHub issues and pull requests ───────────────────────────────────────────────────────────────────
+
+- id: gh:corefx-18948
+  type: webpage
+  title: "dotnet/corefx#18948: Remove all alpine RIDs from the graph"
+  author: [{literal: mellinoe}]
+  issued: {date-parts: [[2017, 4, 26]]}
+  URL: https://github.com/dotnet/corefx/pull/18948
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: Alpine was not supported in .NET Core 2.0.
+
+- id: gh:corefx-28560
+  type: webpage
+  title: "dotnet/corefx#28560: Support musl-libc based linux RIDs"
+  author: [{literal: eerhardt}]
+  issued: {date-parts: [[2018, 3, 30]]}
+  URL: https://github.com/dotnet/corefx/pull/28560
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: The linux-musl RID.
+
+- id: gh:moby-42680
+  type: webpage
+  title: "moby/moby#42680: seccomp filter breaks latest glibc (in fedora rawhide) by blocking clone3 with EPERM"
+  author: [{literal: berrange}]
+  issued: {date-parts: [[2021, 7, 27]]}
+  URL: https://github.com/moby/moby/issues/42680
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [caveats.md, review/libc-research.md]
+  for: Documented glibc failure under a seccomp profile.
+
+- id: gh:runc-2750
+  type: webpage
+  title: "opencontainers/runc#2750: seccomp: prepend -ENOSYS stub to all filters"
+  author: [{literal: cyphar}]
+  issued: {date-parts: [[2021, 1, 31]]}
+  URL: https://github.com/opencontainers/runc/pull/2750
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Why ENOSYS is the right default answer.
+
+- id: gh:go-16570
+  type: webpage
+  title: "golang/go#16570: failed build, compile and use compiled binary on macOS Sierra Beta 4"
+  author: [{literal: zchee}]
+  issued: {date-parts: [[2016, 8, 2]]}
+  URL: https://github.com/golang/go/issues/16570
+  accessed: {date-parts: [[2026, 12, 26]]}
+  cited-in: [review/libc-research.md]
+  for: Raw gettimeofday breaks; Apple's explanation relayed.
 
 # ── Tools ─────────────────────────────────────────────────────────────────────────────────────────────
 

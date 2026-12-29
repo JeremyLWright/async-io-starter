@@ -42,6 +42,10 @@ Format: **North star** (one demo, cold open, revisited at the end) · **Question
 
 Script `docs/chapters/Glossary.md`; companion poster + cheat sheet (`visuals/out/glossary/`) and a ~5 s insert per term at its first use (`docs/glossary-index.md`). Students are pointed back to it from any chapter.
 
+### Glossary 2 — "Between your code and the kernel" (~4 min, orientation; before Ch02, skippable)
+
+Script `docs/chapters/Glossary2.md`. Names the layer between your C# and the kernel: libc, system call wrapper, loader, RID, API, ABI, POSIX, the Windows counterparts, vDSO and interposition ([`vocabulary.md`](vocabulary.md), "libc and platform words").
+
 ### Ch00 — North star + "there is no thread", stated precisely (8 min) — D0
 - **North star:** the course north star (§2.0).
 - **Question:** 10,000 operations pending, no thread blocked per operation — where *is* each operation?

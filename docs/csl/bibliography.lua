@@ -3,8 +3,9 @@
 local groups = {
   src = "Pinned source trees",
   man = "Linux man pages",
-  spec = "Language specifications",
+  spec = "Specifications and standards",
   doc = "Vendor documentation",
+  gh = "GitHub issues and pull requests",
   tool = "Tools",
 }
 local function group_of(key)

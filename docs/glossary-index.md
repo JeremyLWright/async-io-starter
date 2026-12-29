@@ -7,12 +7,12 @@ First-use times are a regex search over the chapter scripts [INF]; review each r
 |---|---|---|---|---|---|
 | Orientation | grammar | Ch01a 8:47 (Real devices: DMA, IRQ, softirq, and what we built (2:15)) | `Ch01a-8m47-orientation.mov` | 1 | Hardware is at the bottom; above and below follow the stack. |
 | Component | grammar | Ch00 5:20 (Who is running?) | `Ch00-5m20-component.mov` | 1 | A box in D0 with one responsibility. |
-| Boundary / contract | grammar | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-boundary-contract.mov` | 1 | What crosses between two boxes, and what each side may assume. |
+| Boundary / contract | grammar | Ch02 6:30 (The contract: D2 (2:05)) | `Ch02-6m30-boundary-contract.mov` | 1 | What crosses between two boxes, and what each side may assume. |
 | State / owner | grammar | Ch03 4:30 (The toy poller: a userspace wait queue plus a loop (3 min)) | `Ch03-4m30-state-owner.mov` | 1 | Where pending data lives, and who may mutate or free it. |
 | Execution context (course sense) | grammar | Ch04 7:30 (The box: where the method lives while nothing runs (2.5 min)) | `Ch04-7m30-execution-context-course-sense.mov` | 1 | Which thread, if any, runs this piece of work. |
 | Invariant | grammar | Ch00 4:20 (What an operation *is*) | `Ch00-4m20-invariant.mov` | 1 | A rule a component relies on. Violate it and you get the failure mode. |
 | fd | 2 | Ch00 0:22 (Cold open (no slide)) | `Ch00-0m22-fd.mov` | 2 | Per-process index to an open file description. The number is reused after close. |
-| Blocking / non-blocking | 2 | Ch02 1:00 (North star: two readers, one pipe (3 min)) | `Ch02-1m00-blocking-non-blocking.mov` | 2 | Whether the syscall sleeps or returns EAGAIN. |
+| Blocking / non-blocking | 2 | Ch02 1:00 (North star: two readers, one pipe (2:25)) | `Ch02-1m00-blocking-non-blocking.mov` | 2 | Whether the syscall sleeps or returns EAGAIN. |
 | EAGAIN | 2 | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-eagain.mov` | 2 | "Would have slept." |
 | Wait queue | 2 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-wait-queue.mov` | 2 | Kernel list of {task, callback} entries on an object. One entry is one continuation. |
 | Blocked / asleep | 2 | Ch00 2:50 (The thesis, with scope) | `Ch00-2m50-blocked-asleep.mov` | 2 | Thread state S/D. Not consuming CPU. |
@@ -20,7 +20,7 @@ First-use times are a regex search over the chapter scripts [INF]; review each r
 | Readiness | 3 | Ch00 0:22 (Cold open (no slide)) | `Ch00-0m22-readiness.mov` | 3 | An attempt would not block now. |
 | Interest list / ready list | 3 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-interest-list-ready-list.mov` | 3 | epoll's registrations, and its pending notifications. |
 | Level-triggered (LT) / edge-triggered (ET) / ONESHOT | 3 | Ch05 0:00 (Where we are in the stack (1 min)) | `Ch05-0m00-level-triggered-lt-edge-triggered-et-oneshot.mov` | 3 | Re-report while ready / once per transition / disarm after one report. |
-| Drain | 3 | Ch02 10:00 (Partial writes, capacity, page size (2 min)) | `Ch02-10m00-drain.mov` | 3 | Read until EAGAIN. Mandatory under ET. |
+| Drain | 3 | Ch02 8:35 (Partial writes, capacity, page size (1:15)) | `Ch02-8m35-drain.mov` | 3 | Read until EAGAIN. Mandatory under ET. |
 | Reactor | 4 | Ch00 1:50 (Where we are in D0) | `Ch00-1m50-reactor.mov` | 3 | The loop that waits for readiness and performs the I/O. |
 | Page cache | 2 | not in a chapter yet | — | 4 | Kernel memory holding file pages. A hit needs no device I/O. |
 | Page fault (major / minor) | 2 | not in a chapter yet | — | 4 | Access to a non-resident page. A major fault sleeps the thread. |
@@ -55,9 +55,24 @@ First-use times are a regex search over the chapter scripts [INF]; review each r
 | Engine / worker / inline | 4 | Ch06 13:00 (What .NET chose, and the other model (1.5 min)) | `Ch06-13m00-engine-worker-inline.mov` | 10 | Engine waits. Worker performs the syscall and runs the continuation inline. |
 | Counter names | 7 | Ch11 0:30 (Starvation, saturation, stall (2 min)) | `Ch11-0m30-counter-names.mov` | 10 | Say the .NET 10 names, e.g. dotnet.thread_pool.queue.length. |
 | Owner / consumer / lease | 5 | Ch07b 7:00 (Pooling against the reactor (2.5 min)) | `Ch07b-7m00-owner-consumer-lease.mov` | 11 | Who frees, who may touch now, for how long. |
-| Pin | 5 | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-pin.mov` | 11 | Prevent GC relocation: fixed for one syscall, Memory.Pin() across a completion. |
-| Partial read/write | 2 | Ch02 8:00 (The contract: D2 (2 min)) | `Ch02-8m00-partial-read-write.mov` | 11 | Fewer bytes than requested. Always normal. |
+| Pin | 5 | Ch02 6:30 (The contract: D2 (2:05)) | `Ch02-6m30-pin.mov` | 11 | Prevent GC relocation: fixed for one syscall, Memory.Pin() across a completion. |
+| Partial read/write | 2 | Ch02 13:50 (Before the next video (0:35)) | `Ch02-13m50-partial-read-write.mov` | 11 | Fewer bytes than requested. Always normal. |
 | Native | env | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-native.mov` | 12 | uname -m is aarch64, RID linux-musl-arm64. Never amd64 under emulation. |
 | Default profile | env | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-default-profile.mov` | 12 | Podman's seccomp profile, applied automatically: Seccomp: 2. |
 | Site vs iteration | 8 | Ch04 4:00 (The state machine, Release (3.5 min)) | `Ch04-4m00-site-vs-iteration.mov` | 12 | An await site is textual. One site in a loop is one state. |
-| [SRC] | evidence | Ch01a 4:07 (What "blocked" is (2:40)) | `Ch01a-4m07-src.mov` | 13 | [SRC] source · [RUN] executed · [INF] synthesis · [UNV] not verified. |
+| libc | 2 | Ch02 4:15 (The instruction in our libc (0:55)) | `Ch02-4m15-libc.mov` | 13 | The C library: system call wrappers, C standard library, threads. glibc and musl are two. |
+| System call | 2 | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-system-call.mov` | 13 | A request to the kernel, made by a CPU instruction. Not the libc function that makes it. |
+| System call wrapper | 2 | Ch02 3:25 (What a syscall is on arm64 (0:50)) | `Ch02-3m25-system-call-wrapper.mov` | 13 | Fills registers, enters the kernel, turns a negative result into errno and -1. |
+| errno | 2 | Ch02 3:25 (What a syscall is on arm64 (0:50)) | `Ch02-3m25-errno.mov` | 13 | libc's per-thread variable for the kernel's error number. Read it before the next call. |
+| Loader | 2 | Ch02 4:15 (The instruction in our libc (0:55)) | `Ch02-4m15-loader.mov` | 13 | Named in PT_INTERP. Maps the shared libraries and connects their symbols. |
+| ABI | 2 | Ch02 9:50 (Crossing the boundary from C# (2:05)) | `Ch02-9m50-abi.mov` | 13 | What compiled code assumes about other compiled code. API: what source code assumes. |
+| vDSO | 2 | not in a chapter yet | — | 14 | Kernel code mapped into every process, so reading the clock needs no system call. |
+| RID | env | Ch00 7:35 (Environment slide and where this goes) | `Ch00-7m35-rid.mov` | 14 | .NET's name for a platform. On Linux it includes the libc. |
+| POSIX | 2 | not in a chapter yet | — | 14 | The operating system interface standard, at source level. Not a synonym for Linux. |
+| Win32 | 2 | not in a chapter yet | — | 14 | The documented Windows API, whichever DLL holds it. |
+| Native API | 2 | not in a chapter yet | — | 14 | The Nt and Zw functions in ntdll, below Win32. Partly documented. |
+| UCRT | 2 | not in a chapter yet | — | 14 | Windows' C library. It sits above Win32. |
+| Subsystem (Windows) | 2 | not in a chapter yet | — | 15 | Presents one operating system's API over the NT kernel, from user mode. |
+| Interposition | 2 | not in a chapter yet | — | 15 | Placing a function ahead of libc's by symbol order, as LD_PRELOAD does. |
+| Observe / block | grammar | not in a chapter yet | — | 15 | The two powers of a tool that watches a program. |
+| [SRC] | evidence | Ch01a 4:07 (What "blocked" is (2:40)) | `Ch01a-4m07-src.mov` | 16 | [SRC] source · [RUN] executed · [INF] synthesis · [UNV] not verified. |

@@ -2,6 +2,14 @@
 
 Newest first. **Manual merge** entries are the only ones that can conflict with your lab work.
 
+## r2.1: second glossary, libc and platform words
+
+- `docs/chapters/Glossary2.md`: the script of the second glossary video, "Between your code and the kernel".
+- `docs/vocabulary.md` and `docs/glossary-index.md`: the libc and platform words.
+- `docs/caveats.md`: new caveats #74 to #85 on libc and the system call boundary, and a corrected #30.
+- `docs/references.yaml` and the rendered bibliography: the sources for the above. Docs only.
+- Manual merge: none.
+
 ## r2: Syscall boundary (Ch02, Lab01)
 
 - Ch02 script, verification note and captures.
